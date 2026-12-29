@@ -170,7 +170,28 @@ main{max-width:none}
 #tabbar{margin:0}
 .li .tm.late-t{color:var(--ko)}
 @media(max-width:860px){.top h1{display:none}.qa{flex-wrap:wrap}.qa input#qt{flex:1 1 100%}.qa input#qdd{flex:1 1 0!important}}
-</style></head><body class="out">
+</style><style>
+.office3d{border:1px solid var(--line);border-radius:22px;margin-bottom:14px;overflow:hidden;background:linear-gradient(180deg,#F4F0FF,#EFEAFB);color:#1C1030}
+.office3d-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.office3d canvas{display:block;width:100%;min-width:820px;height:auto;aspect-ratio:1132/704}
+.office3d-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 4px}
+.ochip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid #E2DCF5;background:#fff;color:#1C1030;font:700 13px inherit;cursor:pointer}
+.ochip small{color:#6B6490;font-weight:700;font-size:12px}
+.od{width:9px;height:9px;border-radius:50%;background:#A596F2;display:inline-block}
+.od-work{background:#0B7A5E;animation:odpulse 1s ease-in-out infinite}.od-pend{background:#E3A008}.od-off{background:#bbb}
+@keyframes odpulse{50%{opacity:.35}}
+.office-note,.office-hint{font-size:12.5px;color:#6B6490;text-align:center;padding:6px 12px 10px;margin:0}
+.office-hint{display:none}@media(max-width:720px){.office-hint{display:block}}
+.agent-card{margin-bottom:14px}@media(min-width:1000px){.office3d{max-width:calc((100vh - 130px) / .64);margin-left:auto;margin-right:auto}}.agent-card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.agent-card h3{margin:2px 0}.agent-card h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.agent-now{padding:10px 12px;border-radius:12px;background:var(--card2);font-weight:600}.agent-now.on{color:var(--ok)}
+.agent-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.agent-kpis div{background:var(--card2);border-radius:12px;padding:10px;text-align:center}.agent-kpis b{display:block;font-size:18px}.agent-kpis span{font-size:12px;color:var(--mut)}
+.agent-tags{display:flex;flex-wrap:wrap;gap:6px}.agent-list{margin:0;padding-left:18px}
+.agent-runs{list-style:none;padding:0;margin:0;display:grid;gap:6px}.agent-runs li{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.agent-runs summary{display:flex;justify-content:space-between;gap:10px;align-items:center;cursor:pointer;font-weight:600}.agent-run-task{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.agent-run-out{white-space:pre-wrap;margin-top:8px;padding:10px;background:var(--card2);border-radius:10px;max-height:260px;overflow:auto}
+</style>
+</head><body class="out">
 <div class="shell"><aside id="side" aria-label="Navigation"></aside><div class="scrim" id="scrim"></div><div class="mainw"><header class="top"><button id="burger" aria-label="Ouvrir le menu">☰</button><h1 id="pt">DINA Atlas</h1><span class="sp"></span><input type="search" id="gq" class="gq" placeholder="Rechercher partout" aria-label="Recherche globale"><span class="sp"></span><button id="theme" aria-label="Changer de thème" title="Thème clair ou sombre"></button><span class="pill hide-s" id="sync" role="status"></span><span class="pill" id="cost"></span><button class="btn" id="stop" hidden></button></header>
 <main id="app"></main></div></div><nav id="tabbar" aria-label="Navigation principale"></nav><div id="toast" role="status" aria-live="polite"></div>
 <dialog id="ed"><div id="edb"></div><div class="row"><button class="btn ok" id="eds">Enregistrer</button><button class="btn ko" id="edd">Supprimer</button><button class="btn" id="edx">Fermer</button></div></dialog>
@@ -259,9 +280,9 @@ const ARK_TABS=['livrables','historique','journal'],LIM={approvals:200,tasks:150
 const NAV=[
  ['Travail',[['home',"Aujourd'hui"],['route','Feuille de route'],['espace','Tâches et notes'],['valider','À valider']]],
  ['Projet',[['docs','Documents'],['site','Site et marque'],['pipeline','Commercial']]],
- ['Agents',[['demander','Demander à un agent'],['ia','Les 6 agents'],['livrables','Livrables']]],
+ ['Agents',[['bureau','Le bureau'],['demander','Demander à un agent'],['ia','Les 6 agents'],['livrables','Livrables']]],
  ['Réglages',[['recherche','Recherche'],['travail','Missions'],['plan','Planning des agents'],['agents','Consignes'],['historique','Historique'],['drive','Synchro Drive'],['budget','Budget IA'],['etat','État des services'],['journal','Journal'],['acces','Accès']]]];
-const PAGES={route:['Feuille de route','Les priorités et leurs dates. Les dates restent à confirmer après la réunion du 30 décembre.'],docs:['Documents','Les dossiers du Drive DINA et les documents suivis.'],site:['Site et marque','Ce qui est en ligne et ce qu\'il reste à faire.'],recherche:['Recherche','Missions, validations, tâches, notes, prospects, événements et documents Drive, depuis un seul champ.'],home:['Aujourd\'hui','Ce qui est à faire, par qui et pour quand.'],ia:['Centre des IA','État, activité et performance de chaque agent. Cliquez sur un agent pour le détail.'],plan:['Planning et automatisations','Quand les agents travaillent seuls, et ce qui est prévu.'],feed:['Activité en direct','Dernières exécutions des agents.'],agents:['Consignes et prompts',"Versions des consignes de chaque agent et améliorations proposées."],valider:['À valider',"Ce que les agents vous soumettent. Ils n'ont aucun moyen de publier, d'envoyer ou de payer : c'est vous qui agissez après validation."],travail:['Missions','Travail des agents en file, en cours, en attente de validation ou en échec.'],livrables:['Livrables','Résultats terminés des agents, par mois et par jour.'],demander:['Nouvelle demande',"Confier un travail à un agent ou au chef d'orchestre."],espace:['Tâches et notes',"Le travail de l'équipe : tâches partagées et notes."],historique:['Historique des validations','Décisions passées, par mois et par jour.'],pipeline:['Commercial','Prospects et événements, suivis par le responsable commercial.'],drive:['Drive DINA','Documents lus par les agents, synchronisés automatiquement.'],budget:['Budget et consommation','Dépenses IA estimées et plafond journalier appliqué par le serveur.'],etat:['État des services','Connexions et automatismes, tels que cette page peut les constater.'],journal:['Journal','Qui a fait quoi sur le Hub, par mois et par jour.'],acces:['Accès','Personnes, rôles et clés.']};
+const PAGES={bureau:['Le bureau','Tes agents à leur poste. Donne une mission et regarde-les travailler.'],route:['Feuille de route','Les priorités et leurs dates. Les dates restent à confirmer après la réunion du 30 décembre.'],docs:['Documents','Les dossiers du Drive DINA et les documents suivis.'],site:['Site et marque','Ce qui est en ligne et ce qu\'il reste à faire.'],recherche:['Recherche','Missions, validations, tâches, notes, prospects, événements et documents Drive, depuis un seul champ.'],home:['Aujourd\'hui','Ce qui est à faire, par qui et pour quand.'],ia:['Centre des IA','État, activité et performance de chaque agent. Cliquez sur un agent pour le détail.'],plan:['Planning et automatisations','Quand les agents travaillent seuls, et ce qui est prévu.'],feed:['Activité en direct','Dernières exécutions des agents.'],agents:['Consignes et prompts',"Versions des consignes de chaque agent et améliorations proposées."],valider:['À valider',"Ce que les agents vous soumettent. Ils n'ont aucun moyen de publier, d'envoyer ou de payer : c'est vous qui agissez après validation."],travail:['Missions','Travail des agents en file, en cours, en attente de validation ou en échec.'],livrables:['Livrables','Résultats terminés des agents, par mois et par jour.'],demander:['Nouvelle demande',"Confier un travail à un agent ou au chef d'orchestre."],espace:['Tâches et notes',"Le travail de l'équipe : tâches partagées et notes."],historique:['Historique des validations','Décisions passées, par mois et par jour.'],pipeline:['Commercial','Prospects et événements, suivis par le responsable commercial.'],drive:['Drive DINA','Documents lus par les agents, synchronisés automatiquement.'],budget:['Budget et consommation','Dépenses IA estimées et plafond journalier appliqué par le serveur.'],etat:['État des services','Connexions et automatismes, tels que cette page peut les constater.'],journal:['Journal','Qui a fait quoi sur le Hub, par mois et par jour.'],acces:['Accès','Personnes, rôles et clés.']};
 const PL={marque:{t:'Marque et communauté',d:'Contenu, réseaux sociaux et visuels : ce que préparent les agents et ce qui attend votre accord.',a:['contenu','reseaux','visuels']},produit:{t:'Produit et site',d:'Catalogue, fiches produits et site e-commerce.',a:['produit','site']},commercial:{t:'Développement commercial',d:'Prospection B2B, ventes, marketing, objectifs et pipeline.',a:['prospection','ventes','marketing']},direction:{t:'Veille, juridique et opérations',d:'Coordination, veille concurrentielle, conformité et organisation.',a:['orchestrateur','veille','juridique','operations']}};
 const BACK={agent:['ia','Centre des IA'],};
 let SEL=null,SQ='',PREV=null,tfp='',tfd='',tfq='';
@@ -393,10 +414,1247 @@ function vSite(){
 const ROLE={orchestrateur:"Tu coordonnes : reformule la demande, découpe-la et dis qui fait quoi.",ventes:"Tu aides le responsable commercial : suivi, argumentaires, réponses.",marketing:"Tu prépares offres, campagnes et partenariats.",reseaux:"Tu prépares posts, légendes et scripts de vidéos.",juridique:"Tu repères les points juridiques à vérifier et les sources officielles.",operations:"Tu structures les dossiers : business plan, prévisionnel, organisation, délais."};
 const promptClaude=(a,t)=>`Tu es l'agent ${AG[a]} de DINA, marque d'objets, vêtements et cadeaux personnalisés (collections Nèg Marron et Madagascar).\n${ROLE[a]||''}\nRègles : français, pas de tiret cadratin, aucun prix ni délai inventé (écris [À FIXER]), rien n'est envoyé ni publié sans accord. Documents dans le Drive, dossier DINA CRÉATION.\n\nDemande :\n${t}`;
 function tabbar(cur){const I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
- const B=[['home',"Aujourd'hui",'<path d="M3 11l9-8 9 8v10H3z"/>'],['espace','Tâches','<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>'],['+','Ajouter','<path d="M12 5v14M5 12h14"/>'],['docs','Documents','<path d="M6 2h8l5 5v15H6zM14 2v5h5"/>'],['menu','Menu','<path d="M4 7h16M4 12h16M4 17h16"/>']];
+ const B=[['home',"Aujourd'hui",'<path d="M3 11l9-8 9 8v10H3z"/>'],['espace','Tâches','<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>'],['+','Ajouter','<path d="M12 5v14M5 12h14"/>'],['bureau','Bureau','<path d="M3 21V7l9-4 9 4v14M7 21v-6h4v6M15 11h2M7 11h2M15 16h2"/>'],['menu','Menu','<path d="M4 7h16M4 12h16M4 17h16"/>']];
  $('#tabbar').innerHTML=B.map(([k,l,d])=>`<button data-tb="${k}" class="${k==='+'?'plus':''}" ${cur===k?'aria-current="page"':''}>${I(d)}${l}</button>`).join('');
  $('#tabbar').querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{const k=b.dataset.tb;if(k==='menu')document.body.classList.toggle('nav');else if(k==='+'){document.body.classList.remove('nav');taskForm()}else go(k)})}
 
+var DinaOffice = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var office_exports = {};
+  __export(office_exports, {
+    startOffice: () => startOffice
+  });
+  const TW = 54;
+  const TH = 27;
+  const WH = 110;
+  const GW = 20;
+  const GD = 20;
+  const ML = 26;
+  const MT = 22;
+  const OX = GD * TW / 2 + ML;
+  const OY = WH + MT;
+  const LW = (GW + GD) * TW / 2 + ML * 2;
+  const LH = OY + (GW + GD) * TH / 2 + 44;
+  const LANE = 6.05;
+  const RW = 5.6;
+  const DESK_W = 1.8;
+  const DESK_D = 0.8;
+  const DIAG = Math.hypot(TW / 2, TH / 2);
+  const iso = (x, y, z = 0) => [OX + (x - y) * TW / 2, OY + (x + y) * TH / 2 - z];
+  const LOOK = {
+    orchestrateur: { shirt: "#4A2E2A", hair: "#1C1030", skin: "#F1C9A5" },
+    ventes: { shirt: "#2F6FDE", hair: "#3B2A1E", skin: "#C98F68" },
+    marketing: { shirt: "#E3A008", hair: "#7A2E1B", skin: "#F1C9A5" },
+    reseaux: { shirt: "#FF8A7A", hair: "#5B3A29", skin: "#F4D2B4" },
+    juridique: { shirt: "#8B5E3C", hair: "#9A9AA8", skin: "#E8BE98" },
+    operations: { shirt: "#0B7A5E", hair: "#1C1030", skin: "#D9A57C" }
+  };
+  const TEAM = [
+    { shirt: "#B9AEF7", hair: "#3B2A1E", skin: "#F4D2B4" },
+    { shirt: "#FFC9BF", hair: "#1C1030", skin: "#C98F68" },
+    { shirt: "#9AD7C5", hair: "#7A2E1B", skin: "#E8BE98" },
+    { shirt: "#F6D58C", hair: "#5B3A29", skin: "#F1C9A5" },
+    { shirt: "#A8C4F5", hair: "#1C1030", skin: "#D9A57C" },
+    { shirt: "#E2B6E8", hair: "#3B2A1E", skin: "#F4D2B4" }
+  ];
+  const mix = (a, b, t) => {
+    const x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+    const m = (sh) => Math.round((x >> sh & 255) * t + (y >> sh & 255) * (1 - t));
+    return `rgb(${m(16)},${m(8)},${m(0)})`;
+  };
+  const rgba = (hex, a) => {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`;
+  };
+  const TOP = 6.4;
+  const BOT = 13.6;
+  const KY = 18.2;
+  const S_COFFEE = { x: 7, y: KY, zone: -1, ex: 6.3, cy: BOT };
+  const S_WATER = { x: 8.3, y: KY, zone: -1, ex: 6.3, cy: BOT };
+  const S_FRIDGE = { x: 9.4, y: KY, zone: -1, ex: 14.1, cy: BOT };
+  const S_BIN = { x: 12.9, y: KY, zone: -1, ex: 14.1, cy: BOT };
+  const S_COOK = { x: 11, y: KY, zone: -1, ex: 14.1, cy: BOT };
+  const S_WC = { x: 19.2, y: 10.6, zone: -1, ex: 17, cy: TOP };
+  const S_BFA = { x: 15.5, y: 8, zone: -1, ex: 15.5, cy: TOP };
+  const S_BFB = { x: 15.5, y: 11.8, zone: -1, ex: 15.5, cy: BOT };
+  const SOFA_X = [8, 9.7, 11.4];
+  const S_SOFA = [
+    ...SOFA_X.map((x) => ({ x, y: 8.5, zone: -1, ex: x, cy: BOT })),
+    { x: 7.05, y: 10.6, zone: -1, ex: 7.7, cy: BOT },
+    { x: 13.25, y: 10.6, zone: -1, ex: 12.4, cy: BOT }
+  ];
+  const TABLES = [7.4, 10, 12.4];
+  const S_TABLES = TABLES.map((tx) => [tx - 0.4, tx + 1.3].map((x) => ({ x, y: 15.7, zone: -1, ex: x, cy: BOT })));
+  const LAMPS = [[13.9, 18.6], [14.3, 7.4], [18.4, 7.6], [6, 17]];
+  const S_BOSS = { x: 2.1, y: 2.8, zone: 0 };
+  function startOffice(canvas, agentsRef, pickRef) {
+    const ctx = canvas.getContext("2d");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0, last = performance.now(), T = 0, dpr = 1;
+    const poles = agentsRef.current.filter((a) => a.key !== "orchestrateur").slice(0, 5);
+    const bossAgent = agentsRef.current.find((a) => a.key === "orchestrateur");
+    const rooms = [{ name: bossAgent?.name ?? "Orchestrateur", key: "orchestrateur", x0: 0, y0: 0, w: RW, aisleX: 4.2, doorY: RW, cy: TOP }];
+    const POS = [[7.2, 0], [14.4, 0], [0, 7.2], [0, 14.4], [14.4, 14.4]];
+    poles.forEach((a, i) => {
+      const [x0, y0] = POS[i];
+      rooms.push({ name: a.name, key: a.key, x0, y0, w: RW, aisleX: x0 + 2.8, doorY: y0 === 14.4 ? 14.4 : y0 + RW, cy: y0 === 0 ? TOP : BOT });
+    });
+    const people = [];
+    const mk = (id, key, role, pole, room, look, seat, name) => {
+      const p = { id, key, role, pole, room, look, scale: role === "boss" ? 0.98 : 0.86, x: seat.x, y: seat.y, seat, seated: true, pose: false, hidden: false, q: [], next: 2 + Math.random() * 10, phase: Math.random() * 6, walking: false, sx: 0, sy: 0, name, idx: people.length };
+      people.push(p);
+      return p;
+    };
+    if (bossAgent) mk("boss", "orchestrateur", "boss", -1, 0, LOOK.orchestrateur, { x: 2.1, y: 0.65, room: 0, dx: 1, dy: 1.2 }, bossAgent.name);
+    poles.forEach((a, i) => {
+      const r = rooms[i + 1], oy = r.y0, L = r.x0 + 1.2, R = r.x0 + 4.2, dl = r.x0 + 0.3, dr = r.x0 + 3.3;
+      const seats = [
+        ["h", "head", { x: L, y: oy + 0.65, room: i + 1, dx: dl, dy: oy + 1.2 }],
+        ["a", "team", { x: L, y: oy + 2.05, room: i + 1, dx: dl, dy: oy + 2.6 }],
+        ["b", "team", { x: L, y: oy + 3.45, room: i + 1, dx: dl, dy: oy + 4 }],
+        ["c", "team", { x: R, y: oy + 0.65, room: i + 1, dx: dr, dy: oy + 1.2 }],
+        ["d", "team", { x: R, y: oy + 2.05, room: i + 1, dx: dr, dy: oy + 2.6 }]
+      ];
+      seats.forEach(([k, role, seat], j) => mk(`${k}${i}`, a.key, role, i, i + 1, role === "head" ? LOOK[a.key] ?? LOOK.reseaux : { ...TEAM[(i * 3 + j) % 6], shirt: (LOOK[a.key] ?? LOOK.reseaux).shirt }, seat, a.name));
+    });
+    const byId = (id) => people.find((p) => p.id === id);
+    const st = (key) => agentsRef.current.find((a) => a.key === key);
+    const mv = (x, y) => ({ t: "move", x, y });
+    const hop = (from, to) => from === to ? [] : [mv(LANE, from), mv(LANE, to)];
+    const spotCy = (sp) => sp.zone >= 0 ? rooms[sp.zone].cy : sp.cy ?? TOP;
+    const leaveSeat = (p) => {
+      const r = rooms[p.room];
+      return [{ t: "stand" }, mv(r.aisleX, p.seat.y), mv(r.aisleX, r.doorY), mv(r.aisleX, r.cy)];
+    };
+    const intoSpot = (sp, from) => {
+      if (sp.zone >= 0) {
+        const r = rooms[sp.zone];
+        return [...hop(from, r.cy), mv(r.aisleX, r.cy), mv(r.aisleX, r.doorY), mv(r.aisleX, sp.y), mv(sp.x, sp.y)];
+      }
+      const ex = sp.ex ?? sp.x, cy = spotCy(sp);
+      return [...hop(from, cy), mv(ex, cy), mv(ex, sp.y), mv(sp.x, sp.y)];
+    };
+    const outOfSpot = (sp) => {
+      if (sp.zone >= 0) {
+        const r = rooms[sp.zone];
+        return [mv(r.aisleX, sp.y), mv(r.aisleX, r.doorY), mv(r.aisleX, r.cy)];
+      }
+      const ex = sp.ex ?? sp.x;
+      return [mv(ex, sp.y), mv(ex, spotCy(sp))];
+    };
+    const backToSeat = (p, from) => {
+      const r = rooms[p.room];
+      return [...hop(from, r.cy), mv(r.aisleX, r.cy), mv(r.aisleX, r.doorY), mv(r.aisleX, p.seat.y), mv(p.seat.x, p.seat.y), { t: "sit" }];
+    };
+    const trip = (p, sp, wait, carry = false) => {
+      p.q = [
+        ...carry ? [{ t: "fn", f: () => {
+          p.prop = "doc";
+        } }] : [],
+        ...leaveSeat(p),
+        ...intoSpot(sp, rooms[p.room].cy),
+        ...wait,
+        ...outOfSpot(sp),
+        ...backToSeat(p, spotCy(sp)),
+        ...carry ? [{ t: "fn", f: () => {
+          p.prop = void 0;
+        } }] : []
+      ];
+    };
+    const away = () => people.filter((p) => !p.seated || p.q.length > 0).length;
+    const idleOf = (p) => people.filter((o) => o !== p && o.seated && o.q.length === 0 && !o.todo);
+    const visitSpot = (o) => o.role === "boss" ? S_BOSS : { x: rooms[o.room].aisleX, y: o.seat.y + 0.6, zone: o.room };
+    const say = (o, b, ms) => ({ t: "fn", f: () => {
+      o.bubble = b;
+      setTimeout(() => {
+        if (o.bubble === b) o.bubble = void 0;
+      }, ms);
+    } });
+    const visitBoss = (p, b) => trip(p, S_BOSS, [{ t: "wait", s: 3, b }], true);
+    const consult = (p) => {
+      const others = people.filter((o2) => o2.role === "head" && o2.pole !== p.pole && o2.seated && o2.q.length === 0);
+      if (!others.length) return;
+      const o = others[Math.floor(Math.random() * others.length)];
+      trip(p, visitSpot(o), [say(o, "\u2026", 3200), { t: "wait", s: 3.6, b: "?" }]);
+    };
+    const chat = (p) => {
+      const c = idleOf(p);
+      if (!c.length) return;
+      const o = c[Math.floor(Math.random() * c.length)];
+      trip(p, visitSpot(o), [say(o, "\u2026", 4200), { t: "wait", s: 4, b: "\u2026" }]);
+    };
+    const sofa = (p) => {
+      const sp = S_SOFA[Math.floor(Math.random() * S_SOFA.length)];
+      trip(p, sp, [{ t: "pose", v: true }, { t: "wait", s: 6 }, { t: "pose", v: false }]);
+    };
+    const foot = (p) => {
+      const c = idleOf(p);
+      if (!c.length) {
+        sofa(p);
+        return;
+      }
+      const o = c[Math.floor(Math.random() * c.length)];
+      trip(p, S_BFA, [{ t: "wait", s: 8, prop: "play" }]);
+      trip(o, S_BFB, [{ t: "wait", s: 8, prop: "play" }]);
+    };
+    const takeCup = (p) => ({ t: "fn", f: () => {
+      p.prop = "cup";
+    } });
+    const coffee = (p, sp) => {
+      trip(p, sp, [{ t: "wait", s: 3.2 }, takeCup(p)]);
+      p.todo = () => trip(p, S_BIN, [{ t: "wait", s: 1.2 }, { t: "fn", f: () => {
+        p.prop = void 0;
+      } }]);
+    };
+    const coffeePair = (p) => {
+      const c = idleOf(p);
+      if (!c.length) {
+        coffee(p, S_COFFEE);
+        return;
+      }
+      const o = c[Math.floor(Math.random() * c.length)];
+      trip(p, S_COFFEE, [{ t: "wait", s: 6, b: "\u2026" }, takeCup(p)]);
+      trip(o, S_WATER, [{ t: "wait", s: 6, b: "\u2026" }, takeCup(o)]);
+      p.todo = () => trip(p, S_BIN, [{ t: "wait", s: 1.2 }, { t: "fn", f: () => {
+        p.prop = void 0;
+      } }]);
+      o.todo = () => trip(o, S_BIN, [{ t: "wait", s: 1.2 }, { t: "fn", f: () => {
+        o.prop = void 0;
+      } }]);
+    };
+    const meal = (p) => {
+      const t = S_TABLES[Math.floor(Math.random() * S_TABLES.length)];
+      const c = idleOf(p);
+      trip(p, t[0], [{ t: "pose", v: true }, { t: "wait", s: 8 }, { t: "pose", v: false }]);
+      if (c.length && Math.random() < 0.75) {
+        const o = c[Math.floor(Math.random() * c.length)];
+        trip(o, t[1], [{ t: "pose", v: true }, { t: "wait", s: 8 }, { t: "pose", v: false }]);
+      }
+    };
+    const cook = (p) => {
+      if (Math.random() < 0.5) trip(p, S_COOK, [{ t: "wait", s: 4.5, prop: "cook" }]);
+      else trip(p, S_FRIDGE, [{ t: "wait", s: 3 }]);
+    };
+    const lap = (p) => {
+      const y = Math.random() < 0.5 ? TOP : BOT;
+      trip(p, { x: 8 + Math.random() * 11, y, zone: -1, cy: y }, [{ t: "wait", s: 0.8 }]);
+    };
+    const plan = (p) => {
+      if (reduce) {
+        p.next = 999;
+        return;
+      }
+      const a = st(p.key);
+      const working = !!a?.working;
+      if (p.todo) {
+        const f = p.todo;
+        p.todo = void 0;
+        f();
+        return;
+      }
+      if (p.role === "boss" && working) {
+        const heads = people.filter((o) => o.role === "head" && o.seated && o.q.length === 0);
+        if (heads.length) visitBoss(heads[Math.floor(Math.random() * heads.length)], "!");
+        p.next = 5 + Math.random() * 4;
+        return;
+      }
+      if (p.role !== "boss" && working) {
+        if (p.role === "team" && Math.random() < 0.55 && away() < 6) consult(p);
+        p.next = 6 + Math.random() * 6;
+        return;
+      }
+      if (away() >= 8) {
+        p.next = 3 + Math.random() * 4;
+        return;
+      }
+      const r = Math.random();
+      if (r < 0.15) {
+        if (Math.random() < 0.45) coffeePair(p);
+        else coffee(p, S_COFFEE);
+      } else if (r < 0.22) trip(p, S_WC, [{ t: "hide", s: 4.5 }]);
+      else if (r < 0.27) trip(p, S_WATER, [{ t: "wait", s: 3.2, prop: "cup" }]);
+      else if (r < 0.47) chat(p);
+      else if (r < 0.57) foot(p);
+      else if (r < 0.67) sofa(p);
+      else if (r < 0.77) meal(p);
+      else if (r < 0.83) cook(p);
+      else lap(p);
+      p.next = (p.role === "boss" ? 12 : 6) + Math.random() * 12;
+    };
+    const prevWork = {};
+    agentsRef.current.forEach((a) => {
+      prevWork[a.key] = a.working;
+    });
+    const onStart = (key) => {
+      if (key === "orchestrateur") return;
+      const runner = people.find((p) => p.role === "team" && p.key === key && p.id.startsWith("a"));
+      if (runner && !reduce) {
+        runner.todo = () => visitBoss(runner, "!");
+        runner.next = 0;
+      }
+    };
+    const onEnd = (key) => {
+      if (key === "orchestrateur") return;
+      const head = people.find((p) => p.role === "head" && p.key === key);
+      if (head && !reduce) {
+        head.todo = () => visitBoss(head, "\u2713");
+        head.next = 0;
+      }
+    };
+    const speed = 2.1;
+    const update = (dt) => {
+      for (const a of agentsRef.current) {
+        if (a.working && !prevWork[a.key]) onStart(a.key);
+        if (!a.working && prevWork[a.key]) onEnd(a.key);
+        prevWork[a.key] = a.working;
+      }
+      for (const p of people) {
+        p.walking = false;
+        const s = p.q[0];
+        if (!s) {
+          if (p.seated) {
+            p.next -= dt;
+            if (p.next <= 0) plan(p);
+          }
+          continue;
+        }
+        if (s.t === "stand") {
+          p.seated = false;
+          p.q.shift();
+        } else if (s.t === "sit") {
+          p.seated = true;
+          p.x = p.seat.x;
+          p.y = p.seat.y;
+          p.q.shift();
+          p.next = 4 + Math.random() * 10;
+        } else if (s.t === "pose") {
+          p.pose = s.v;
+          p.q.shift();
+        } else if (s.t === "fn") {
+          s.f();
+          p.q.shift();
+        } else if (s.t === "hide") {
+          if (!p.hidden) {
+            p.hidden = true;
+            p.bubble = void 0;
+          }
+          s.s -= dt;
+          if (s.s <= 0) {
+            p.hidden = false;
+            p.q.shift();
+          }
+        } else if (s.t === "wait") {
+          if (!s.init) {
+            s.init = true;
+            p.bubble = s.b;
+            if (s.prop !== void 0) p.prop = s.prop;
+          }
+          s.s -= dt;
+          if (s.s <= 0) {
+            p.q.shift();
+            if (!(p.q[0] && p.q[0].t === "wait")) p.bubble = void 0;
+            if (s.prop && s.prop !== "doc") p.prop = void 0;
+          }
+        } else {
+          const dx = s.x - p.x, dy = s.y - p.y, d = Math.hypot(dx, dy), m = speed * dt;
+          p.walking = true;
+          if (d <= m) {
+            p.x = s.x;
+            p.y = s.y;
+            p.q.shift();
+          } else {
+            p.x += dx / d * m;
+            p.y += dy / d * m;
+          }
+        }
+      }
+    };
+    const poly = (c, pts, fill, stroke) => {
+      c.beginPath();
+      pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+      c.closePath();
+      c.fillStyle = fill;
+      c.fill();
+      if (stroke) {
+        c.strokeStyle = stroke;
+        c.lineWidth = 1;
+        c.stroke();
+      }
+    };
+    const box = (c, x, y, w, d, z0, h, top, left, right) => {
+      const z1 = z0 + h;
+      poly(c, [iso(x, y + d, z0), iso(x + w, y + d, z0), iso(x + w, y + d, z1), iso(x, y + d, z1)], left);
+      poly(c, [iso(x + w, y, z0), iso(x + w, y + d, z0), iso(x + w, y + d, z1), iso(x + w, y, z1)], right);
+      poly(c, [iso(x, y, z1), iso(x + w, y, z1), iso(x + w, y + d, z1), iso(x, y + d, z1)], top);
+    };
+    const wallText = (c, side, pos, z, txt, size, color, yy = 0) => {
+      c.save();
+      c.font = `800 ${size}px Instrument Sans, system-ui, sans-serif`;
+      c.fillStyle = color;
+      c.textBaseline = "alphabetic";
+      if (side === "L") {
+        const w = c.measureText(txt).width;
+        const [ex, ey] = iso(0, pos + w / DIAG, z);
+        c.transform(0.894, -0.447, 0, 1, ex, ey);
+      } else {
+        const [ex, ey] = iso(pos, yy, z);
+        c.transform(0.894, 0.447, 0, 1, ex, ey);
+      }
+      c.fillText(txt, 0, 0);
+      c.restore();
+    };
+    let bg = null;
+    const poleWorking = (key) => !!st(key)?.working;
+    const desk = (x, y, key, head) => ({
+      key: x + DESK_W / 2 + y + DESK_D / 2,
+      draw: (c) => {
+        const w = poleWorking(key);
+        const col = LOOK[key]?.shirt ?? "#A596F2";
+        box(c, x, y, DESK_W, DESK_D, 0, 24, mix(col, "#F4E9D3", 0.3), mix(col, "#C9B38E", 0.45), mix(col, "#B79F78", 0.55));
+        box(c, x + 0.15, y + 0.3, 1.5, 0.48, 24, 1, mix(col, "#fff", 0.55), mix(col, "#fff", 0.55), mix(col, "#fff", 0.55));
+        box(c, x + 0.1, y + 0.05, 0.5, DESK_D - 0.1, 0, 22, "rgba(0,0,0,0)", "rgba(0,0,0,.10)", "rgba(0,0,0,.18)");
+        box(c, x + 0.5, y + 0.42, 0.75, 0.25, 24, 2, "#F8F8FC", "#D3D3E0", "#C2C2D3");
+        box(c, x + 1.45, y + 0.4, 0.18, 0.18, 24, 6, "#fff", "#E6E6F2", "#D2D2E4");
+        box(c, x + 0.78, y + 0.1, 0.24, 0.1, 24, 5, "#3B3566", "#2F2A52", "#262244");
+        c.save();
+        if (w) {
+          c.shadowColor = head ? "#7CF" : "#A596F2";
+          c.shadowBlur = 12;
+        }
+        box(c, x + 0.5, y + 0.12, 0.8, 0.1, 29, 20, "#4B4482", "#38326A", "#2D2858");
+        c.restore();
+        const v = Math.round(x * 7 + y * 3) % 3;
+        if (v === 0) {
+          box(c, x + 0.15, y + 0.5, 0.2, 0.2, 24, 8, "#C98F68", "#A9744F", "#966545");
+          const [px, py] = iso(x + 0.25, y + 0.6, 34);
+          c.beginPath();
+          c.arc(px, py, 6, 0, 7);
+          c.fillStyle = "#59AE8D";
+          c.fill();
+        } else if (v === 1) {
+          box(c, x + 1.55, y + 0.12, 0.08, 0.08, 24, 16, "#8C7BD8", "#7A6AC6", "#6A5AB6");
+          box(c, x + 1.45, y + 0.05, 0.28, 0.22, 40, 5, "#FFE9B8", "#F2D48D", "#E6C77D");
+        } else {
+          box(c, x + 0.1, y + 0.45, 0.35, 0.25, 24, 2, "#fff", "#EEE", "#DDD");
+          box(c, x + 0.15, y + 0.5, 0.3, 0.22, 26, 2, "#FFC9BF", "#F2B1A5", "#E59C90");
+        }
+      }
+    });
+    const chair = (s) => ({ key: s.x + s.y - 0.2, draw: (c) => {
+      box(c, s.x - 0.28, s.y - 0.45, 0.56, 0.3, 0, 26, "#6B6490", "#5A5480", "#4E4872");
+      box(c, s.x - 0.3, s.y - 0.2, 0.6, 0.6, 0, 13, "#8A82B8", "#6B6490", "#5E5882");
+    } });
+    const plant = (x, y) => ({
+      key: x + y + 0.3,
+      draw: (c) => {
+        box(c, x, y, 0.5, 0.5, 0, 16, "#C98F68", "#A9744F", "#966545");
+        const [sx, sy] = iso(x + 0.25, y + 0.25, 16);
+        [[-4, 21, "#2F8F5B"], [-18, 17, "#27794D"], [-31, 12, "#1F6740"]].forEach(([oy, w, col]) => {
+          c.beginPath();
+          c.moveTo(sx, sy + oy - 20);
+          c.lineTo(sx + w, sy + oy + 4);
+          c.lineTo(sx - w, sy + oy + 4);
+          c.closePath();
+          c.fillStyle = col;
+          c.fill();
+        });
+        c.strokeStyle = "#F2D16B";
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(sx - 9, sy - 28);
+        c.quadraticCurveTo(sx, sy - 22, sx + 10, sy - 33);
+        c.moveTo(sx - 15, sy - 9);
+        c.quadraticCurveTo(sx, sy - 2, sx + 17, sy - 14);
+        c.stroke();
+        const BAU = ["#E5484D", "#F2D16B", "#5B8DEF", "#FFFFFF", "#E5484D"];
+        [[-9, -12], [8, -16], [-2, -28], [13, -3], [-14, -4], [3, -2], [-6, -38], [4, -22]].forEach(([dx, dy], i) => {
+          const on = Math.floor(T * 2 + i) % 3 !== 0;
+          c.beginPath();
+          c.arc(sx + dx, sy + dy, 2.2, 0, 7);
+          c.fillStyle = BAU[i % BAU.length];
+          c.globalAlpha = on ? 1 : 0.55;
+          c.fill();
+          c.globalAlpha = 1;
+        });
+        c.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const r = k % 2 ? 2.2 : 5, a = k * Math.PI / 5 - Math.PI / 2;
+          c.lineTo(sx + Math.cos(a) * r, sy - 47 + Math.sin(a) * r);
+        }
+        c.closePath();
+        c.fillStyle = "#FFD84D";
+        c.fill();
+      }
+    });
+    const furniture = [];
+    people.forEach((p) => {
+      furniture.push(chair(p.seat));
+      if (p.role !== "boss") furniture.push(desk(p.seat.dx, p.seat.dy, p.key, p.role === "head"));
+    });
+    furniture.push({
+      key: 1 + 2.2 + 1.2 + 0.5,
+      draw: (c) => {
+        const bw = poleWorking("orchestrateur");
+        box(c, 1, 1.2, 2.2, 1, 0, 26, "#6B5BB5", "#54469A", "#463A84");
+        box(c, 1.05, 1.25, 2.1, 0.9, 26, 1, "#8C7BD8", "#8C7BD8", "#8C7BD8");
+        c.save();
+        if (bw) {
+          c.shadowColor = "#7CF";
+          c.shadowBlur = 14;
+        }
+        box(c, 1.5, 1.35, 0.9, 0.1, 27, 22, "#4B4482", "#38326A", "#2D2858");
+        box(c, 2.55, 1.35, 0.5, 0.1, 27, 17, "#4B4482", "#38326A", "#2D2858");
+        c.restore();
+        box(c, 1.6, 1.75, 0.8, 0.25, 27, 2, "#F8F8FC", "#D3D3E0", "#C2C2D3");
+      }
+    });
+    furniture.push({
+      key: 5 + 0.2 + 0.9,
+      draw: (c) => {
+        box(c, 5, 0.15, 0.9, 0.5, 0, 70, "#C9B38E", "#A98F66", "#957B52");
+        [[2, "#FF9F8F"], [3, "#A596F2"], [4, "#9AD7C5"]].forEach(([i, col]) => {
+          const a = iso(5.05, 0.67, 6 + i * 16), b = iso(5.85, 0.67, 6 + i * 16);
+          c.strokeStyle = col;
+          c.lineWidth = 4;
+          c.beginPath();
+          c.moveTo(a[0], a[1]);
+          c.lineTo(b[0], b[1]);
+          c.stroke();
+        });
+      }
+    });
+    rooms.forEach((r, i) => furniture.push(i === 0 ? plant(4.9, 4.4) : plant(r.x0 + 4.5, r.y0 + 4.3)));
+    [[19.2, 6.4], [19.2, 13.2]].forEach(([x, y]) => furniture.push(plant(x, y)));
+    furniture.push({
+      // baby-foot (long axe selon y)
+      key: 15.5 + 9.9,
+      draw: (c) => {
+        const playing = people.some((p) => p.prop === "play");
+        box(c, 15.1, 8.7, 0.8, 2.4, 0, 16, "#6B6490", "#5A5480", "#4E4872");
+        box(c, 15, 8.6, 1, 2.6, 16, 5, "#3FB78A", "#2D8F6C", "#247A5B");
+        for (let i = 1; i <= 4; i++) {
+          const off = playing ? Math.sin(T * 6 + i * 1.7) * 0.18 : 0;
+          const yy = 8.6 + i * 0.52;
+          const a = iso(14.92 + off, yy, 24), b = iso(16.08 + off, yy, 24);
+          c.strokeStyle = i % 2 ? "#F3F0FF" : "#FFC9BF";
+          c.lineWidth = 2.5;
+          c.beginPath();
+          c.moveTo(a[0], a[1]);
+          c.lineTo(b[0], b[1]);
+          c.stroke();
+          c.fillStyle = i % 2 ? "#4F3C9A" : "#E3A008";
+          const m = iso(15.5 + off, yy, 24);
+          c.fillRect(m[0] - 3, m[1] - 2, 6, 5);
+        }
+        const bl = iso(15.5, 9.9 + (playing ? Math.sin(T * 4) * 0.6 : 0), 22);
+        c.beginPath();
+        c.arc(bl[0], bl[1], 2.5, 0, 7);
+        c.fillStyle = "#fff";
+        c.fill();
+      }
+    });
+    furniture.push({
+      // toilettes
+      key: 19.2 + 10,
+      draw: (c) => {
+        const busy = people.some((p) => p.hidden);
+        box(c, 18.5, 8.2, 1.4, 1.8, 0, 66, "#E9E3FA", "#C9BFF0", "#B7ABE6");
+        poly(c, [iso(18.65, 10, 0), iso(19.75, 10, 0), iso(19.75, 10, 54), iso(18.65, 10, 54)], "#A596F2", "#4F3C9A");
+        wallText(c, "R", 18.9, 34, "WC", 15, "#fff", 10);
+        const l = iso(19.2, 10, 60);
+        c.beginPath();
+        c.arc(l[0], l[1], 3.5, 0, 7);
+        c.fillStyle = busy ? "#E5484D" : "#2FB67C";
+        c.fill();
+      }
+    });
+    const SOFA = "#A596F2", SOFAD = "#8C7BD8", SOFAK = "#7A6AC6", BACK = "#7A6AC6", BACKD = "#665AB0", BACKK = "#564B9C";
+    for (let x = 6.8; x < 13 - 1e-3; x += 1) {
+      const x2 = Math.min(13, x + 1);
+      furniture.push({ key: x + 8.2, draw: (c) => {
+        box(c, x, 7.95, x2 - x, 0.3, 0, 38, BACK, BACKD, BACKK);
+        box(c, x, 8.25, x2 - x, 0.6, 0, 14, SOFA, SOFAD, SOFAK);
+      } });
+    }
+    furniture.push({ key: 6.5 + 8.1, draw: (c) => {
+      box(c, 6.5, 7.95, 0.3, 0.9, 0, 38, BACK, BACKD, BACKK);
+      box(c, 6.8, 8.25, 0.5, 0.6, 0, 14, SOFA, SOFAD, SOFAK);
+    } });
+    furniture.push({ key: 13 + 8.2, draw: (c) => {
+      box(c, 13, 7.95, 0.8, 0.3, 0, 38, BACK, BACKD, BACKK);
+      box(c, 13, 8.25, 0.5, 0.6, 0, 14, SOFA, SOFAD, SOFAK);
+      box(c, 13.5, 8.25, 0.3, 0.6, 0, 22, BACK, BACKD, BACKK);
+    } });
+    for (let y = 8.85; y < 12.4 - 1e-3; y += 1) {
+      const y2 = Math.min(12.4, y + 1);
+      furniture.push({ key: 7.3 + y - 0.5, draw: (c) => {
+        box(c, 6.5, y, 0.3, y2 - y, 0, 38, BACK, BACKD, BACKK);
+        box(c, 6.8, y, 0.5, y2 - y, 0, 14, SOFA, SOFAD, SOFAK);
+      } });
+      furniture.push({ key: 13 + y - 0.3, draw: (c) => {
+        box(c, 13, y, 0.5, y2 - y, 0, 14, SOFA, SOFAD, SOFAK);
+      } });
+      furniture.push({ key: 13.5 + y + 0.9, draw: (c) => {
+        box(c, 13.5, y, 0.3, y2 - y, 0, 22, BACK, BACKD, BACKK);
+      } });
+    }
+    furniture.push({ key: 7.5 + 19.2, draw: (c) => {
+      box(c, 6.4, 18.8, 2, 0.8, 0, 26, "#fff", "#D8CCF0", "#C5B8E6");
+      box(c, 6.7, 18.9, 0.7, 0.5, 26, 20, "#4F3C9A", "#3D2D7A", "#33266A");
+      const [x, y] = iso(7.05, 19.4, 36);
+      c.fillStyle = "#FF9F8F";
+      c.fillRect(x - 2, y, 4, 4);
+      box(c, 7.6, 19, 0.5, 0.4, 26, 5, "#FFC9BF", "#F2B1A5", "#E59C90");
+    } });
+    furniture.push({ key: 8.7 + 19.2, draw: (c) => {
+      box(c, 8.4, 18.8, 0.6, 0.6, 0, 38, "#E9E3FA", "#C9BFF0", "#B7ABE6");
+      box(c, 8.45, 18.85, 0.5, 0.5, 38, 18, "rgba(150,210,255,.85)", "rgba(120,190,245,.85)", "rgba(100,170,235,.85)");
+    } });
+    furniture.push({ key: 9.5 + 19.25, draw: (c) => {
+      box(c, 9.1, 18.9, 0.8, 0.7, 0, 66, "#F4F0FF", "#D3C9F2", "#BFB3E8");
+      box(c, 9.15, 18.6, 0.7, 0.05, 40, 24, "#8C7BD8", "#8C7BD8", "#8C7BD8");
+    } });
+    furniture.push({ key: 11 + 19.2, draw: (c) => {
+      const on = people.some((p) => p.prop === "cook");
+      box(c, 10, 18.8, 2.4, 0.8, 0, 26, "#fff", "#D8CCF0", "#C5B8E6");
+      box(c, 10.2, 18.95, 0.8, 0.5, 26, 3, "#CFC4F0", "#B7ABE6", "#A596F2");
+      box(c, 11.4, 18.95, 0.8, 0.5, 26, 2, "#3A3558", "#2A2644", "#221F38");
+      const [gx, gy] = iso(11.8, 19.2, 32);
+      c.fillStyle = "#B9AEF7";
+      c.fillRect(gx - 5, gy - 6, 10, 7);
+      if (on) for (let i = 0; i < 3; i++) {
+        const t = (T * 0.8 + i * 0.33) % 1;
+        c.beginPath();
+        c.arc(gx + Math.sin(T * 2 + i) * 4, gy - 8 - t * 28, 3 + t * 4, 0, 7);
+        c.fillStyle = `rgba(190,190,205,${0.5 * (1 - t)})`;
+        c.fill();
+      }
+    } });
+    furniture.push({ key: 13.2 + 19.3, draw: (c) => {
+      box(c, 12.85, 19, 0.5, 0.5, 0, 22, "#8C7BD8", "#7A6AC6", "#6A5AB6");
+      box(c, 12.9, 19.05, 0.4, 0.4, 22, 2, "#4F3C9A", "#4F3C9A", "#4F3C9A");
+    } });
+    TABLES.forEach((tx) => {
+      furniture.push({ key: tx + 0.45 + 16.2, draw: (c) => {
+        box(c, tx, 15.3, 0.9, 0.8, 0, 22, "#F1E7D1", "#CDB892", "#B9A27C");
+        box(c, tx + 0.2, 15.45, 0.22, 0.22, 22, 2, "#fff", "#EEE", "#DDD");
+        box(c, tx + 0.5, 15.65, 0.22, 0.22, 22, 2, "#fff", "#EEE", "#DDD");
+        box(c, tx + 0.38, 15.55, 0.1, 0.1, 24, 8, "#FF9F8F", "#E5806F", "#D4705F");
+      } });
+      furniture.push({ key: tx - 0.4 + 15.7 - 0.1, draw: (c) => {
+        box(c, tx - 0.78, 15.45, 0.12, 0.5, 0, 30, "#6B6490", "#5A5480", "#4E4872");
+        box(c, tx - 0.66, 15.45, 0.5, 0.5, 0, 13, "#8A82B8", "#6B6490", "#5E5882");
+      } });
+      furniture.push({ key: tx + 1.3 + 15.7 - 0.1, draw: (c) => {
+        box(c, tx + 1.05, 15.45, 0.5, 0.5, 0, 13, "#8A82B8", "#6B6490", "#5E5882");
+      } });
+    });
+    const lamp = (x, y) => ({ key: x + y + 0.1, draw: (c) => {
+      box(c, x, y, 0.1, 0.1, 0, 66, "#8C7BD8", "#7A6AC6", "#6A5AB6");
+      box(c, x - 0.13, y - 0.13, 0.36, 0.36, 66, 12, "#FFE9B8", "#F2D48D", "#E6C77D");
+    } });
+    const pouf = (x, y, col, dark) => ({ key: x + y + 0.4, draw: (c) => {
+      box(c, x, y, 0.75, 0.75, 0, 14, col, dark, dark);
+    } });
+    rooms.forEach((r, i) => {
+      furniture.push(lamp(r.x0 + (i === 0 ? 5 : 3.6), r.y0 + (i === 0 ? 2.9 : 4.7)));
+    });
+    LAMPS.forEach(([x, y]) => furniture.push(lamp(x, y)));
+    furniture.push(plant(14, 19.3), plant(5.9, 19.2));
+    const glassBase = (c, tint) => (z0, z1, fn) => poly(c, [...fn(z0), ...fn(z1).reverse()], rgba(tint, 0.2), "rgba(255,255,255,.75)");
+    const wallX = (a, b, Y, tint) => {
+      for (let x = a; x < b - 1e-3; x += 1) {
+        const x2 = Math.min(b, x + 1);
+        furniture.push({ key: (x + x2) / 2 + Y + 0.05, draw: (c) => {
+          box(c, x, Y - 0.07, x2 - x, 0.14, 0, 12, "#fff", "#D9D0F4", "#C6BBEC");
+          glassBase(c, tint)(12, 72, (z) => [iso(x, Y + 0.07, z), iso(x2, Y + 0.07, z)]);
+        } });
+      }
+    };
+    const wallY = (X, a, b, tint) => {
+      for (let y = a; y < b - 1e-3; y += 1) {
+        const y2 = Math.min(b, y + 1);
+        furniture.push({ key: X + (y + y2) / 2 + 0.05, draw: (c) => {
+          box(c, X - 0.07, y, 0.14, y2 - y, 0, 12, "#fff", "#D9D0F4", "#C6BBEC");
+          glassBase(c, tint)(12, 72, (z) => [iso(X + 0.07, y, z), iso(X + 0.07, y2, z)]);
+        } });
+      }
+    };
+    rooms.forEach((r) => {
+      const tint = LOOK[r.key]?.shirt ?? "#A596F2";
+      wallX(r.x0, r.aisleX - 0.55, r.doorY, tint);
+      wallX(r.aisleX + 0.55, r.x0 + r.w, r.doorY, tint);
+      if (r.x0 === 0 && r.y0 === 7.2) wallX(0, r.w, 7.2, tint);
+      if (r.x0 > 0) wallY(r.x0, r.y0, r.y0 + RW, tint);
+      if (r.x0 + r.w < GW - 0.1) wallY(r.x0 + r.w, r.y0, r.y0 + RW, tint);
+    });
+    furniture.sort((a, b) => a.key - b.key);
+    const drawPerson = (c, p) => {
+      const [sx, sy0] = iso(p.x, p.y, 0);
+      const sitting = p.seated || p.pose;
+      const bob = p.walking ? Math.abs(Math.sin(T * 9 + p.phase)) * 2.2 : sitting ? Math.sin(T * 1.6 + p.phase) * 0.4 : 0;
+      const z = p.seated ? 13 : p.pose ? 9 : 0;
+      const sy = sy0 - z - bob;
+      const sc = p.scale;
+      p.sx = sx;
+      p.sy = sy - 34 * sc;
+      c.save();
+      c.translate(sx, sy);
+      c.scale(sc, sc);
+      if (!sitting) {
+        c.beginPath();
+        c.ellipse(0, bob, 9, 4, 0, 0, 7);
+        c.fillStyle = "rgba(60,40,120,.18)";
+        c.fill();
+      }
+      const sw = p.walking ? Math.sin(T * 9 + p.phase) * 4 : 0;
+      const ol = "rgba(28,16,48,.6)";
+      const h = (p.idx * 3 + 1) % 8;
+      const HAIRS = ["#1C1030", "#3B2A1E", "#5B3A29", "#7A2E1B", "#C8A24A", "#9A9AA8", "#2B4A8C", "#B24A7A", "#E8D9A8"];
+      const hair = p.role === "boss" ? p.look.hair : HAIRS[(p.idx * 5 + 2) % HAIRS.length];
+      if (!sitting) {
+        c.fillStyle = "#2A2150";
+        c.fillRect(-5 + sw * 0.4, -13, 4.2, 12);
+        c.fillRect(0.8 - sw * 0.4, -13, 4.2, 12);
+        c.fillStyle = "#fff";
+        c.beginPath();
+        c.ellipse(-3 + sw * 0.4, -0.8, 3.6, 2, 0, 0, 7);
+        c.ellipse(3 - sw * 0.4, -0.8, 3.6, 2, 0, 0, 7);
+        c.fill();
+      }
+      c.fillStyle = hair;
+      if (h === 1) {
+        c.beginPath();
+        c.roundRect(-10.5, -48, 21, 27, 9);
+        c.fill();
+      }
+      if (h === 4) {
+        c.beginPath();
+        c.roundRect(-10.5, -48, 21, 18, 8);
+        c.fill();
+      }
+      if (h === 5) {
+        c.beginPath();
+        c.ellipse(-11, -34, 3.4, 9, 0.25, 0, 7);
+        c.fill();
+      }
+      if (h === 7) {
+        c.beginPath();
+        c.arc(0, -42, 14, 0, 7);
+        c.fill();
+      }
+      const working = p.seated && st(p.key)?.working;
+      const tw = working ? Math.sin(T * 22 + p.phase) * 2 : p.prop === "play" ? Math.sin(T * 14 + p.phase) * 3.5 : 0;
+      c.fillStyle = p.look.shirt;
+      c.strokeStyle = ol;
+      c.lineWidth = 0.8;
+      c.beginPath();
+      c.roundRect(-12, -29 + (p.walking ? sw * 0.3 : 0), 4.2, 13, 2);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.roundRect(7.8, -29 - (p.walking ? sw * 0.3 : 0), 4.2, 13, 2);
+      c.fill();
+      c.stroke();
+      c.fillStyle = p.look.skin;
+      c.beginPath();
+      c.arc(-9.9, -14.5 + tw, 2.3, 0, 7);
+      c.arc(9.9, -14.5 - tw, 2.3, 0, 7);
+      c.fill();
+      c.fillStyle = p.look.shirt;
+      c.beginPath();
+      c.roundRect(-8.5, -31, 17, 20, 6);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "rgba(0,0,0,.12)";
+      c.beginPath();
+      c.roundRect(-8.5, -17, 17, 6, [0, 0, 6, 6]);
+      c.fill();
+      c.fillStyle = p.look.skin;
+      c.beginPath();
+      c.moveTo(-3, -31);
+      c.lineTo(3, -31);
+      c.lineTo(0, -26.5);
+      c.closePath();
+      c.fill();
+      c.fillStyle = "rgba(255,255,255,.85)";
+      c.beginPath();
+      c.moveTo(-3, -31);
+      c.lineTo(-5.5, -30);
+      c.lineTo(0, -25);
+      c.lineTo(5.5, -30);
+      c.lineTo(3, -31);
+      c.lineTo(0, -26.5);
+      c.closePath();
+      c.fill();
+      c.fillStyle = p.look.skin;
+      c.fillRect(-2.6, -34, 5.2, 5);
+      c.beginPath();
+      c.ellipse(0, -39, 9.6, 10.2, 0, 0, 7);
+      c.fill();
+      c.strokeStyle = ol;
+      c.stroke();
+      const blink = Math.sin(T * 0.7 + p.phase * 3) > 0.985;
+      [-3.9, 3.9].forEach((ex) => {
+        if (blink) {
+          c.strokeStyle = "#1C1030";
+          c.lineWidth = 1.2;
+          c.beginPath();
+          c.moveTo(ex - 2.4, -37);
+          c.lineTo(ex + 2.4, -37);
+          c.stroke();
+          return;
+        }
+        c.fillStyle = "#fff";
+        c.beginPath();
+        c.ellipse(ex, -37.5, 2.9, 3.6, 0, 0, 7);
+        c.fill();
+        c.fillStyle = p.look.shirt;
+        c.beginPath();
+        c.ellipse(ex, -37.2, 2.2, 3.1, 0, 0, 7);
+        c.fill();
+        c.fillStyle = "#1C1030";
+        c.beginPath();
+        c.ellipse(ex, -37, 1.3, 2, 0, 0, 7);
+        c.fill();
+        c.fillStyle = "#fff";
+        c.beginPath();
+        c.arc(ex - 0.8, -38.4, 0.9, 0, 7);
+        c.fill();
+        c.strokeStyle = "#1C1030";
+        c.lineWidth = 1.1;
+        c.beginPath();
+        c.moveTo(ex - 3.1, -39.8);
+        c.quadraticCurveTo(ex, -41.4, ex + 3.1, -39.8);
+        c.stroke();
+      });
+      c.fillStyle = "rgba(255,120,130,.35)";
+      c.beginPath();
+      c.ellipse(-6.4, -33.6, 2, 1.2, 0, 0, 7);
+      c.ellipse(6.4, -33.6, 2, 1.2, 0, 0, 7);
+      c.fill();
+      c.strokeStyle = "#8A3B3B";
+      c.lineWidth = 0.9;
+      c.beginPath();
+      c.moveTo(-1.6, -32.4);
+      c.quadraticCurveTo(0, -31.2, 1.6, -32.4);
+      c.stroke();
+      c.fillStyle = hair;
+      c.strokeStyle = ol;
+      c.lineWidth = 0.8;
+      c.beginPath();
+      c.moveTo(-10, -37);
+      c.quadraticCurveTo(-11, -50.5, 0, -50.5);
+      c.quadraticCurveTo(11, -50.5, 10, -37);
+      c.lineTo(8, -41);
+      c.lineTo(5.5, -37.8);
+      c.lineTo(2.6, -43);
+      c.lineTo(-1, -38.5);
+      c.lineTo(-4.5, -43.5);
+      c.lineTo(-7, -39);
+      c.lineTo(-8.6, -42);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      if (h === 2) {
+        c.beginPath();
+        c.moveTo(-5, -50);
+        c.lineTo(-3, -56);
+        c.lineTo(0, -50.5);
+        c.lineTo(3, -57);
+        c.lineTo(5, -50);
+        c.closePath();
+        c.fill();
+      }
+      if (h === 0 || h === 4) {
+        c.fillRect(-10.3, -42, 2.8, 8);
+        c.fillRect(7.5, -42, 2.8, 8);
+      }
+      if (h === 3) {
+        c.beginPath();
+        c.arc(0, -54, 5, 0, 7);
+        c.fill();
+        c.stroke();
+      }
+      if (h === 5) {
+        c.beginPath();
+        c.arc(-9.5, -44, 3, 0, 7);
+        c.fill();
+      }
+      if (p.prop === "cup") {
+        c.fillStyle = "#fff";
+        c.fillRect(11, -21, 6, 7);
+        c.fillStyle = "#8A5A2B";
+        c.fillRect(11.5, -20.5, 5, 2);
+      }
+      if (p.prop === "doc") {
+        c.fillStyle = "#fff";
+        c.strokeStyle = "#CFC4F0";
+        c.fillRect(8, -26, 9, 12);
+        c.strokeRect(8, -26, 9, 12);
+        c.fillStyle = "#A596F2";
+        c.fillRect(9.5, -23, 6, 1.4);
+        c.fillRect(9.5, -20, 6, 1.4);
+      }
+      c.restore();
+    };
+    const bubble = (c, x, y, text, kind) => {
+      c.save();
+      c.font = "700 12px Instrument Sans, system-ui, sans-serif";
+      const w = Math.max(24, c.measureText(text).width + 14), h = 20;
+      const bx = x - w / 2, by = y - h;
+      c.fillStyle = kind === "work" ? "#EFFBF6" : kind === "pend" ? "#FFF3D6" : "#fff";
+      c.strokeStyle = kind === "work" ? "#9AD7C5" : kind === "pend" ? "#F0C36A" : "#CFC4F0";
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.roundRect(bx, by, w, h, 10);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.moveTo(x - 4, by + h);
+      c.lineTo(x, by + h + 5);
+      c.lineTo(x + 4, by + h);
+      c.fill();
+      c.fillStyle = kind === "work" ? "#0B7A5E" : kind === "pend" ? "#8A5A00" : "#4F3C9A";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText(text, x, by + h / 2 + 0.5);
+      c.restore();
+    };
+    const tag = (c, x, y, name, state, bold = false) => {
+      c.save();
+      c.font = `800 ${bold ? 12 : 11}px Instrument Sans, system-ui, sans-serif`;
+      const w = c.measureText(name).width + 24, h = bold ? 20 : 18;
+      c.fillStyle = "rgba(255,255,255,.96)";
+      c.strokeStyle = "#CFC4F0";
+      c.lineWidth = 1;
+      c.beginPath();
+      c.roundRect(x - w / 2, y, w, h, h / 2);
+      c.fill();
+      c.stroke();
+      c.beginPath();
+      c.arc(x - w / 2 + 9, y + h / 2, 3.5, 0, 7);
+      c.fillStyle = state === "work" ? "#0B7A5E" : state === "pend" ? "#E3A008" : state === "off" ? "#bbb" : "#A596F2";
+      c.fill();
+      c.fillStyle = "#1C1030";
+      c.textAlign = "left";
+      c.textBaseline = "middle";
+      c.fillText(name, x - w / 2 + 16, y + h / 2 + 0.5);
+      c.restore();
+    };
+    const stateOf = (key) => {
+      const a = st(key);
+      return !a?.enabled ? "off" : a.working ? "work" : a.pending > 0 ? "pend" : "idle";
+    };
+    const render = () => {
+      const k = canvas.width / LW;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (bg) ctx.drawImage(bg, 0, 0);
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      const items = furniture.map((o) => ({ key: o.key, draw: () => o.draw(ctx) }));
+      for (const p of people) if (!p.hidden) items.push({ key: p.x + p.y + 0.02, draw: () => drawPerson(ctx, p) });
+      items.sort((a, b) => a.key - b.key);
+      items.forEach((i) => i.draw());
+      rooms.forEach((r) => {
+        poly(ctx, [iso(r.x0, r.y0, 72), iso(r.x0 + r.w, r.y0, 72), iso(r.x0 + r.w, r.y0 + RW, 72), iso(r.x0, r.y0 + RW, 72)], rgba(LOOK[r.key]?.shirt ?? "#A596F2", 0.16), "rgba(255,255,255,.7)");
+      });
+      rooms.forEach((r) => {
+        const col = LOOK[r.key]?.shirt ?? "#A596F2";
+        const [px, py] = iso(r.x0 + r.w / 2, r.y0 + RW * 0.5, 72);
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.globalAlpha = 0.5;
+        ctx.font = "700 31px 'Ink Free','Segoe Print','Segoe Script','Brush Script MT','Marker Felt',cursive";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        const hw = ctx.measureText(r.name).width;
+        ctx.rotate(-0.04);
+        ctx.save();
+        ctx.shadowColor = rgba(col, 0.9);
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = rgba(col, 0.35);
+        ctx.fillText(r.name, 0, 0);
+        ctx.restore();
+        let seed = r.name.length * 97 + 13;
+        const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+        for (let i = 0; i < 70; i++) {
+          const ang = rnd() * 6.283, dist = 14 + rnd() * 16;
+          ctx.beginPath();
+          ctx.arc((rnd() - 0.5) * (hw + 24), (rnd() - 0.5) * 34 + Math.sin(ang) * dist * 0.15, 0.5 + rnd() * 1.1, 0, 7);
+          ctx.fillStyle = rgba(col, 0.25 + rnd() * 0.4);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 0.95;
+        ctx.lineWidth = 4.6;
+        ctx.strokeStyle = "rgba(6,3,16,1)";
+        ctx.strokeText(r.name, 0, 0);
+        ctx.globalAlpha = 0.5;
+        ctx.fillStyle = col;
+        ctx.globalAlpha = 0.43;
+        ctx.fillText(r.name, 0, 0);
+        ctx.globalAlpha = 0.5;
+        ctx.lineWidth = 1.1;
+        ctx.strokeStyle = "rgba(255,255,255,.5)";
+        ctx.strokeText(r.name, -0.6, -0.6);
+        ctx.strokeStyle = rgba(col, 0.7);
+        ctx.lineWidth = 2;
+        [[-0.34, 14, 9], [-0.08, 15, 15], [0.18, 14, 7], [0.38, 15, 12]].forEach(([f, o, l]) => {
+          const x = hw * f;
+          ctx.beginPath();
+          ctx.moveTo(x, o);
+          ctx.lineTo(x + (rnd() - 0.5), o + l);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(x, o + l + 1, 1.9, 0, 7);
+          ctx.fillStyle = rgba(col, 0.75);
+          ctx.fill();
+        });
+        ctx.restore();
+      });
+      for (const p of people) {
+        if (p.hidden) continue;
+        const a = st(p.key);
+        const bub = p.bubble ?? (p.seated && p.role !== "team" && a?.working ? "\xB7\xB7\xB7" : p.seated && p.role === "head" && (a?.pending ?? 0) > 0 ? `${a.pending} \xE0 valider` : void 0);
+        if (bub) bubble(ctx, p.sx, p.sy - 38, bub === "\xB7\xB7\xB7" ? "\xB7".repeat(1 + Math.floor(T * 3) % 3) + " au travail" : bub, bub.includes("valider") ? "pend" : p.bubble ? "say" : "work");
+      }
+    };
+    const paintBg = (c) => {
+      for (let x = 0; x < GW; x++) for (let y = 0; y < GD; y++) poly(c, [iso(x, y), iso(x + 1, y), iso(x + 1, y + 1), iso(x, y + 1)], (x + y) % 2 ? "#F7F3FF" : "#EEE8FB");
+      const wood = (x0, y0, x1, y1) => poly(c, [iso(x0, y0), iso(x1, y0), iso(x1, y1), iso(x0, y1)], "#F3E4CF");
+      wood(5.6, 5.6, GW, 14.4);
+      wood(0, 5.6, 5.6, 7.2);
+      wood(0, 12.8, 5.6, 14.4);
+      wood(5.6, 14.4, 14.4, GD);
+      for (let y = 5.6 + 0.8; y < GD; y += 0.8) {
+        const a = iso(5.6, y), b = iso(y < 14.4 ? GW : 14.4, y);
+        c.strokeStyle = "rgba(150,110,60,.10)";
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(a[0], a[1]);
+        c.lineTo(b[0], b[1]);
+        c.stroke();
+      }
+      poly(c, [iso(6, 17.9), iso(14.2, 17.9), iso(14.2, 20), iso(6, 20)], "rgba(255,255,255,.7)", "rgba(165,150,242,.35)");
+      poly(c, [iso(6.2, 14.9), iso(14.1, 14.9), iso(14.1, 16.7), iso(6.2, 16.7)], "rgba(255,159,143,.18)", "rgba(255,159,143,.4)");
+      rooms.forEach((r) => {
+        const col = LOOK[r.key]?.shirt ?? "#A596F2";
+        poly(c, [iso(r.x0 + 0.1, r.y0 + 0.1), iso(r.x0 + r.w - 0.1, r.y0 + 0.1), iso(r.x0 + r.w - 0.1, r.y0 + RW - 0.1), iso(r.x0 + 0.1, r.y0 + RW - 0.1)], rgba(col, 0.17), rgba(col, 0.4));
+      });
+      const rx0 = 7.3, rx1 = 12.9, ry0 = 8.9, ry1 = 12.9;
+      poly(c, [iso(rx0, ry0), iso(rx1, ry0), iso(rx1, ry1), iso(rx0, ry1)], "#4F3C9A");
+      poly(c, [iso(rx0 + 0.18, ry0 + 0.18), iso(rx1 - 0.18, ry0 + 0.18), iso(rx1 - 0.18, ry1 - 0.18), iso(rx0 + 0.18, ry1 - 0.18)], "#F8F4FF");
+      poly(c, [iso(rx0 + 0.32, ry0 + 0.32), iso(rx1 - 0.32, ry0 + 0.32), iso(rx1 - 0.32, ry1 - 0.32), iso(rx0 + 0.32, ry1 - 0.32)], "rgba(165,150,242,.22)", "#A596F2");
+      const floorText = (txt, x, y, size, color, font) => {
+        c.save();
+        const [ex, ey] = iso(x, y);
+        c.transform(0.894, 0.447, -0.894, 0.447, ex, ey);
+        c.font = font.replace("{s}", String(size));
+        c.fillStyle = color;
+        c.textAlign = "center";
+        c.textBaseline = "middle";
+        c.fillText(txt, 0, 0);
+        c.restore();
+      };
+      floorText("DINA", (rx0 + rx1) / 2, (ry0 + ry1) / 2 - 0.3, 22, "#4F3C9A", "800 {s}px Georgia, 'Times New Roman', serif");
+      floorText("Tradition nouvelle g\xE9n\xE9ration", (rx0 + rx1) / 2, (ry0 + ry1) / 2 + 0.45, 11, "#8A6420", "italic 700 {s}px Georgia, serif");
+      LAMPS.forEach(([x, y]) => {
+        const [gx, gy] = iso(x + 0.05, y + 0.05);
+        const g = c.createRadialGradient(gx, gy, 2, gx, gy, 70);
+        g.addColorStop(0, "rgba(255,214,140,.45)");
+        g.addColorStop(1, "rgba(255,214,140,0)");
+        c.fillStyle = g;
+        c.beginPath();
+        c.ellipse(gx, gy, 90, 45, 0, 0, 7);
+        c.fill();
+      });
+      rooms.forEach((r, i) => {
+        const [gx, gy] = iso(r.x0 + (i === 0 ? 5.05 : 3.65), r.y0 + (i === 0 ? 2.95 : 4.75));
+        const g = c.createRadialGradient(gx, gy, 2, gx, gy, 50);
+        g.addColorStop(0, "rgba(255,214,140,.4)");
+        g.addColorStop(1, "rgba(255,214,140,0)");
+        c.fillStyle = g;
+        c.beginPath();
+        c.ellipse(gx, gy, 62, 31, 0, 0, 7);
+        c.fill();
+      });
+      poly(c, [iso(GW, 0, 0), iso(GW, GD, 0), iso(GW, GD, -14), iso(GW, 0, -14)], "#CFC6F2");
+      poly(c, [iso(0, GD, 0), iso(GW, GD, 0), iso(GW, GD, -14), iso(0, GD, -14)], "#B9AEEA");
+      poly(c, [iso(0, 0, 0), iso(0, GD, 0), iso(0, GD, WH), iso(0, 0, WH)], "#E4DCF8");
+      poly(c, [iso(0, 0, 0), iso(GW, 0, 0), iso(GW, 0, WH), iso(0, 0, WH)], "#F1ECFD");
+      poly(c, [iso(0, 0, 0), iso(0, GD, 0), iso(0, GD, 9), iso(0, 0, 9)], "#CFC4F0");
+      poly(c, [iso(0, 0, 0), iso(GW, 0, 0), iso(GW, 0, 9), iso(0, 0, 9)], "#D9D0F4");
+      poly(c, [iso(0, 0, WH), iso(0, GD, WH), iso(0, GD, WH + 6), iso(0, 0, WH + 6)], "#fff");
+      poly(c, [iso(0, 0, WH), iso(GW, 0, WH), iso(GW, 0, WH + 6), iso(0, 0, WH + 6)], "#fff");
+      const winR = (a, b) => {
+        poly(c, [iso(a, 0, 46), iso(b, 0, 46), iso(b, 0, 100), iso(a, 0, 100)], "#CFE9FF", "#fff");
+        poly(c, [iso(a + 0.1, 0, 52), iso((a + b) / 2 - 0.05, 0, 52), iso((a + b) / 2 - 0.05, 0, 94), iso(a + 0.1, 0, 94)], "rgba(255,255,255,.35)");
+        c.strokeStyle = "#fff";
+        c.lineWidth = 3;
+        c.beginPath();
+        const m1 = iso((a + b) / 2, 0, 46), m2 = iso((a + b) / 2, 0, 100);
+        c.moveTo(m1[0], m1[1]);
+        c.lineTo(m2[0], m2[1]);
+        c.stroke();
+      };
+      const winL = (a, b) => {
+        poly(c, [iso(0, a, 46), iso(0, b, 46), iso(0, b, 100), iso(0, a, 100)], "#CFE9FF", "#fff");
+        poly(c, [iso(0, a + 0.1, 52), iso(0, (a + b) / 2 - 0.05, 52), iso(0, (a + b) / 2 - 0.05, 94), iso(0, a + 0.1, 94)], "rgba(255,255,255,.35)");
+        c.strokeStyle = "#fff";
+        c.lineWidth = 3;
+        c.beginPath();
+        const m1 = iso(0, (a + b) / 2, 46), m2 = iso(0, (a + b) / 2, 100);
+        c.moveTo(m1[0], m1[1]);
+        c.lineTo(m2[0], m2[1]);
+        c.stroke();
+      };
+      const garland = (side) => {
+        for (let i = 0; i < GW * 1.4; i++) {
+          const t = i * 0.714 + 0.3, seg = t % 3 / 3, z = 104 - Math.sin(seg * Math.PI) * 7;
+          const [bx, by] = side === "R" ? iso(t, 0, z) : iso(0, t, z);
+          const g = c.createRadialGradient(bx, by, 0, bx, by, 9);
+          g.addColorStop(0, "rgba(255,226,150,.9)");
+          g.addColorStop(1, "rgba(255,226,150,0)");
+          c.fillStyle = g;
+          c.beginPath();
+          c.arc(bx, by, 9, 0, 7);
+          c.fill();
+          c.beginPath();
+          c.arc(bx, by, 2.2, 0, 7);
+          c.fillStyle = "#FFE9A8";
+          c.fill();
+        }
+      };
+      garland("R");
+      garland("L");
+      rooms.filter((r) => r.y0 === 0).forEach((r) => {
+        winR(r.x0 + 0.7, r.x0 + r.w / 2 - 0.15);
+        winR(r.x0 + r.w / 2 + 0.15, r.x0 + r.w - 0.7);
+      });
+      rooms.filter((r) => r.x0 === 0).forEach((r) => {
+        winL(r.y0 + 0.7, r.y0 + RW / 2 - 0.15);
+        winL(r.y0 + RW / 2 + 0.15, r.y0 + RW - 0.7);
+      });
+    };
+    const resize = () => {
+      const r = canvas.getBoundingClientRect();
+      if (!r.width) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(r.width * dpr);
+      canvas.height = Math.round(r.width * LH * dpr / LW);
+      const k = canvas.width / LW;
+      bg = document.createElement("canvas");
+      bg.width = canvas.width;
+      bg.height = canvas.height;
+      const c = bg.getContext("2d");
+      c.setTransform(k, 0, 0, k, 0, 0);
+      paintBg(c);
+    };
+    const frame = (now) => {
+      const dt = Math.min(0.1, (now - last) / 1e3);
+      last = now;
+      T += dt;
+      if (canvas.isConnected && canvas.width) {
+        update(dt);
+        render();
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    raf = requestAnimationFrame(frame);
+    const hit = (cx, cy) => {
+      const r = canvas.getBoundingClientRect();
+      const k = LW / r.width;
+      const x = (cx - r.left) * k, y = (cy - r.top) * k;
+      let best = null, bd = 30;
+      for (const p of people) {
+        if (p.hidden) continue;
+        const d = Math.hypot(p.sx - x, p.sy + 16 - y);
+        if (d < bd) {
+          bd = d;
+          best = p;
+        }
+      }
+      return best;
+    };
+    const click = (e) => {
+      const p = hit(e.clientX, e.clientY);
+      if (p) pickRef.current(p.key);
+    };
+    const move = (e) => {
+      canvas.style.cursor = hit(e.clientX, e.clientY) ? "pointer" : "default";
+    };
+    canvas.addEventListener("click", click);
+    canvas.addEventListener("mousemove", move);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      canvas.removeEventListener("click", click);
+      canvas.removeEventListener("mousemove", move);
+    };
+  }
+  return __toCommonJS(office_exports);
+})();
+/* ---------- Le bureau des agents (repris de l'Atlas WeboSmart) ---------- */
+const OI={orchestrateur:{comp:['Répartition des missions','Priorisation','Synthèse et validation'],outils:['Atlas DINA','Feuille de route','Drive'],taches:['Distribuer les missions aux agents','Relire les propositions','Faire le point']},
+ ventes:{comp:['Prospection','Scripts','Relances'],outils:['Pipeline','Drive','Atlas DINA'],taches:['Préparer des listes de contacts','Rédiger des messages','Suivre les relances']},
+ marketing:{comp:['Positionnement','Offres','Acquisition'],outils:['Site DINA','Drive','Recherche internet'],taches:['Idées de campagnes','Étude du marché','Argumentaires']},
+ reseaux:{comp:['Rédaction','Réseaux sociaux','Story de marque'],outils:['Drive','Photos réelles','Atlas DINA'],taches:['Préparer des posts','Calendrier de contenu','Légendes']},
+ juridique:{comp:['Statuts','CGV','RGPD et marque'],outils:['Drive','Recherche internet'],taches:['Relire les documents','Protéger la marque','Veille légale']},
+ operations:{comp:['Dossiers','Planning','Livraisons'],outils:['Drive','Tâches et notes'],taches:['Ranger le Drive','Suivre les dates','Préparer les dossiers']}};
+let BUR=null;
+function burData(){if(!S)return[];const off=!!S.settings.kill_switch;return ACTIFS.map(k=>{const tk=S.tasks.filter(t=>t.agent===k),cur=off?null:tk.find(t=>t.status==='running')||tk.find(t=>t.status==='todo');
+ const rec=tk.slice().sort((a,b)=>String(b.finished_at||b.started_at||b.created_at).localeCompare(String(a.finished_at||a.started_at||a.created_at))).slice(0,4);
+ return{key:k,name:AG[k],enabled:true,working:!!cur,task:cur?String(cur.title).slice(0,140):'',pending:S.approvals.filter(x=>x.agent===k&&x.status==='pending').length,done:tk.filter(t=>t.status==='done').length,
+  recent:rec.map(t=>({id:t.id,task:String(t.title).slice(0,160),status:t.status,at:ph(t.finished_at||t.created_at)?dm(t.finished_at||t.created_at)+' à '+ph(t.finished_at||t.created_at):'',out:String(t.result||'').slice(0,1500)}))}})}
+function burState(g){return S.settings.kill_switch?'À l\'arrêt':g.working?'Au travail':g.pending?g.pending+' à valider':'Libre'}
+function burMake(){const el=document.createElement('div');el.innerHTML=`<div id="burstop" class="card" hidden></div><section class="office3d" aria-label="Le bureau des agents"><div class="office3d-scroll"><canvas role="img" aria-label="Open space des agents, vue isométrique"></canvas></div><p class="office-hint">Fais glisser le bureau de gauche à droite pour tout voir.</p><div class="office3d-chips"></div><p class="office-note">Clique sur un agent, dans le bureau ou ci-dessus, pour voir ce qu'il fait et lui confier une mission.</p></section><div id="burcard"></div>
+<div class="card"><div class="sec">Donner une mission</div><form id="burf"><label for="burag">Agent</label><select id="burag">${ACTIFS.map(k=>`<option value="${k}">${esc(AG[k])}</option>`).join('')}</select><p></p><label for="burt">Mission</label><textarea id="burt" rows="3" required placeholder="Exemple : prépare 3 posts pour présenter le mug Haïti, avec les photos réelles"></textarea><div class="row"><button class="btn main" id="burgo">Lancer</button></div></form><p class="mut">Rien n'est envoyé, publié ou payé automatiquement : chaque production attend ta validation. Chaque mission consomme un peu de crédit API.</p></div>`;
+ const b={el,sel:null,sig:''},q=s=>el.querySelector(s);
+ b.pick=k=>{b.sel=k;b.sig='';burFill()};
+ DinaOffice.startOffice(q('canvas'),{get current(){return burData()}},{get current(){return b.pick}});
+ q('#burf').onsubmit=e=>{e.preventDefault();const t=q('#burt').value.trim(),agent=q('#burag').value;if(!t)return;if(S.settings.kill_switch){toast('Les agents sont à l\'arrêt : mets-les au travail avec le bouton en haut');return}
+  act(q('#burgo'),async()=>{await api('enqueue',{title:t.slice(0,120),brief:t,agent,priority:3,deadline:null});q('#burt').value='';toast(AG[agent]+' : mission lancée');await load();setTimeout(load,4000)})};
+ return b}
+function burFill(){const b=BUR,q=s=>b.el.querySelector(s),data=burData(),off=!!S.settings.kill_switch;
+ const stop=q('#burstop');stop.hidden=!off;if(off&&!stop.firstChild){stop.innerHTML='<p><b>Les agents sont à leur poste mais à l\'arrêt.</b> Ils ne travaillent que quand tu leur donnes une mission.</p><div class="row"><button class="btn main" id="burre">Mettre les agents au travail</button></div>';
+  q('#burre').onclick=e=>act(e.target,async()=>{if(!confirm('Activer les agents sur demande ? Chaque mission consommera du crédit API. Les missions automatiques restent en pause.'))return;await api('settings',{kill_switch:false,auto_missions:false});toast('Agents prêts');await load()})}
+ if(!off)stop.innerHTML='';
+ q('.office3d-chips').innerHTML=data.map(g=>`<button type="button" class="ochip" data-o="${g.key}"><i class="od ${off?'od-off':g.working?'od-work':g.pending?'od-pend':''}"></i><span>${esc(g.name)}</span><small>${esc(burState(g))}</small></button>`).join('');
+ b.el.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>b.pick(x.dataset.o));
+ const a=data.find(x=>x.key===b.sel),sig=JSON.stringify([a||null,off]);if(sig===b.sig)return;b.sig=sig;
+ if(!a){q('#burcard').innerHTML='';return}
+ const i=OI[a.key],tags=l=>`<div class="agent-tags">${l.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`;
+ q('#burcard').innerHTML=`<div class="card agent-card"><div class="agent-card-top"><div><p class="mut">${a.key==='orchestrateur'?'Direction':'Chef de pôle'}</p><h3>${esc(a.name)}</h3></div><button type="button" class="btn" id="burx">Fermer</button></div>
+ <p class="agent-now ${a.working?'on':''}">${a.working?'Au poste : '+esc(a.task):a.pending?a.pending+' réponse(s) à valider':off?'À l\'arrêt':'Libre, en attente d\'une mission'}</p>
+ <div class="agent-kpis"><div><b>${a.done}</b><span>missions terminées</span></div><div><b>${a.pending}</b><span>à valider</span></div></div>
+ <h4>Compétences</h4>${tags(i.comp)}<h4>Outils</h4>${tags(i.outils)}<h4>Tâches habituelles</h4><ul class="agent-list">${i.taches.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <h4>Son équipe</h4><p>${a.key==='orchestrateur'?(ACTIFS.length-1)+' chefs de pôle sous sa direction.':'Chef de pôle, avec 4 assistants dans son bureau.'}</p>
+ <h4>Ce qu'il a fait</h4>${a.recent.length?`<ul class="agent-runs">${a.recent.map(r=>`<li><details><summary><span class="agent-run-task">${esc(r.task)}</span><span class="tag">${esc(TL[r.status]||r.status)}</span></summary><div class="agent-run-out">${esc(r.out||'Pas encore de réponse.')}</div><p class="mut">${esc(r.at)}</p></details></li>`).join('')}</ul>`:'<p class="mut">Aucune mission pour l\'instant.</p>'}
+ <div class="row">${a.pending?'<button class="btn" id="burv">Voir ce qui est à valider</button>':''}<button type="button" class="btn main" id="burm">Lui confier une mission</button></div></div>`;
+ q('#burx').onclick=()=>b.pick(null);if(a.pending)q('#burv').onclick=()=>go('valider');
+ q('#burm').onclick=()=>{q('#burag').value=a.key;q('#burf').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>q('#burt').focus(),400)}}
+function vBureau(){BUR=BUR||burMake();$('#v').appendChild(BUR.el);burFill();const sc=BUR.el.querySelector('.office3d-scroll');if(!BUR.centre&&sc.scrollWidth>sc.clientWidth){sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;BUR.centre=1}}
 function render(){
  document.body.classList.remove('out');
  const pend=S.approvals.filter(a=>a.status==='pending');
@@ -410,7 +1668,7 @@ function render(){
  const bk=BACK[tab];
  $('#app').innerHTML=`<div class="ph">${bk?`<button class="lk" id="bk" style="margin-bottom:6px">← ${esc(bk[1])}</button>`:''}<h2>${esc(P[0])}</h2><p>${esc(P[1])}</p></div><div id="v"></div>`;
  if(bk)$('#bk').onclick=()=>goKey(bk[0]);
- const f={recherche:vRecherche,home:vAuj,route:vRoute,docs:vDocs,site:vSite,ia:vIA,agent:()=>vAgent(SEL),pole:()=>vPole(SEL),budget:vBudget,etat:vEtat,dash:vPilot,plan:()=>vHub('plan'),feed:()=>vHub('feed'),pipeline:vPipe,espace:vEspace,valider:vValider,demander:vDemander,travail:vTravail,livrables:vLivrables,agents:vAgents,historique:vHist,journal:vJournal,acces:vAcces,drive:vDrive}[tab];
+ const f={bureau:vBureau,recherche:vRecherche,home:vAuj,route:vRoute,docs:vDocs,site:vSite,ia:vIA,agent:()=>vAgent(SEL),pole:()=>vPole(SEL),budget:vBudget,etat:vEtat,dash:vPilot,plan:()=>vHub('plan'),feed:()=>vHub('feed'),pipeline:vPipe,espace:vEspace,valider:vValider,demander:vDemander,travail:vTravail,livrables:vLivrables,agents:vAgents,historique:vHist,journal:vJournal,acces:vAcces,drive:vDrive}[tab];
  if(!f){tab='home';return render()}f(pend)}
 // Pilotage
 const TL={todo:'en file',running:'en cours',waiting_approval:'attend votre validation',done:'terminé',failed:'échec',cancelled:'ignorée'};
@@ -758,7 +2016,7 @@ async function vAcces(){
  $('#uc').onclick=e=>act(e.target,async()=>{const n=$('#un').value.trim();if(!n){toast('Nom requis');return}const r=await api('user_create',{name:n,role:$('#ur').value});newKey=r.key;await vAcces()});
  document.querySelectorAll('[data-rot]').forEach(b=>b.onclick=()=>act(b,async()=>{const self=+b.dataset.rot===+(S.me&&S.me.id);if(!confirm(self?"C'est votre propre clé. L'ancienne cessera de fonctionner partout ; cet appareil passera automatiquement à la nouvelle, notez-la pour vos autres appareils. Continuer ?":"L'ancienne clé cessera de fonctionner. Continuer ?"))return;const r=await api('user_rotate',{id:+b.dataset.rot});newKey=r.key;if(self&&r.key&&KEY){KEY=r.key;try{if(localStorage.getItem('dina_key'))localStorage.setItem('dina_key',KEY);if(sessionStorage.getItem('dina_key'))sessionStorage.setItem('dina_key',KEY)}catch(e){}}await vAcces()}));
  document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>act(b,async()=>{await api('user_revoke',{id:+b.dataset.rev,active:b.dataset.act==='1'});await vAcces()}))}
-function poll(){setTimeout(async()=>{if((KEY||SESS)&&!document.hidden&&!busy&&!editing()&&tab!=='acces')await load();poll()},['home','ia','agent','plan','feed'].includes(tab)?10000:30000)}
+function poll(){setTimeout(async()=>{if((KEY||SESS)&&!document.hidden&&!busy&&!editing()&&tab!=='acces')await load();poll()},['home','ia','agent','plan','feed','bureau'].includes(tab)?10000:30000)}
 applyTheme(LS_('dina_theme',null));$('#theme').onclick=()=>{const t=isDark()?'light':'dark';SS_('dina_theme',t);applyTheme(t)};$('#burger').onclick=()=>document.body.classList.toggle('nav');$('#scrim').onclick=()=>document.body.classList.remove('nav');
 if(KEY||SESS)load();else login('',location.hash==='#cle'?'cle':'');poll();
 </script>
