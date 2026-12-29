@@ -194,49 +194,56 @@ const lksAll=t=>urls(t).map(u=>`<div style="margin:3px 0">${lk1(u)}</div>`).join
 const store=()=>localStorage.getItem('dina_key')?localStorage:sessionStorage;
 const get=k=>{try{return localStorage.getItem(k)||sessionStorage.getItem(k)||''}catch(e){return ''}};
 const OKU=u=>u===DEFAULT_URL;try{localStorage.removeItem('dina_url');sessionStorage.removeItem('dina_url')}catch(e){}
-let URLB=DEFAULT_URL,KEY=get('dina_key'),S=null,tab='home',busy=false,loading=false,lastOk=0,online=true,newKey=null,USERS=null,W=null,WERR='',pq='',pown='',LANE='b2b',esub='taches',emine=false,DRV=null,DRVERR='',dq='',OPEN={},ARC={approvals:{},tasks:{},audit:{}},ARCM=new Set(),LOADING=new Set(),FIRST=null;
+let URLB=DEFAULT_URL,KEY=get('dina_key'),SESS=(()=>{try{return JSON.parse(get('dina_sess')||'null')}catch(e){return null}})(),S=null,tab='home',busy=false,loading=false,lastOk=0,online=true,newKey=null,USERS=null,W=null,WERR='',pq='',pown='',LANE='b2b',esub='taches',emine=false,DRV=null,DRVERR='',dq='',OPEN={},ARC={approvals:{},tasks:{},audit:{}},ARCM=new Set(),LOADING=new Set(),FIRST=null;
 const pd=d=>!d?'':new Date(d).toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
 const ph=d=>!d?'':new Date(d).toLocaleTimeString('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'});
 const dm=d=>pd(d).slice(5).split('-').reverse().join('/');
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',5000)}
 async function api(r,body){
  const c=new AbortController();const to=setTimeout(()=>c.abort(),30000);
- try{if(!OKU(URLB))throw new Error('Adresse du serveur non autorisée');const res=await fetch(URLB.replace(/\/$/,'')+'/'+r,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-agents-key':KEY},body:body?JSON.stringify(body):undefined,signal:c.signal});
+ try{if(!OKU(URLB))throw new Error('Adresse du serveur non autorisée');const res=await fetch(URLB.replace(/\/$/,'')+'/'+r,{method:body?'POST':'GET',headers:{'content-type':'application/json',...(await authHead())},body:body?JSON.stringify(body):undefined,signal:c.signal});
   const j=await res.json().catch(()=>({error:'Réponse illisible'}));if(!res.ok){const e=new Error(j.error||('Erreur '+res.status));e.status=res.status;throw e}return j}
  catch(e){if(e.name==='AbortError')throw new Error('Délai dépassé, réessayez');if(e instanceof TypeError)throw new Error('Connexion impossible au serveur');throw e}finally{clearTimeout(to)}}
 async function act(btn,fn){if(busy)return;busy=true;if(btn)btn.disabled=true;try{await fn()}catch(e){toast(e.message)}finally{busy=false;if(btn)btn.disabled=false}}
 const editing=()=>document.activeElement&&document.activeElement.matches('textarea,input,select')||$('#dlg').open||$('#ed').open;
 const AUTH=DEFAULT_URL.split('/functions/')[0]+'/auth/v1',PUB='sb_publishable_FMed2fUPXZD9F0OEZEcxcQ_Y2RAIcpI';
 async function authReq(path,body,token,method){const r=await fetch(AUTH+path,{method:method||'POST',headers:{apikey:PUB,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(r.status===400||r.status===401?'Adresse ou mot de passe incorrect':j.msg||j.error_description||'Connexion impossible ('+r.status+')');e.status=r.status;throw e}return j}
-async function useKey(key,keep){KEY=key;try{localStorage.removeItem('dina_key');sessionStorage.removeItem('dina_key')}catch(e){}(keep?localStorage:sessionStorage).setItem('dina_key',KEY);busy=false;await load(true)}
-function login(msg,mode,ctx){
+function wipe(){for(const st of ['localStorage','sessionStorage'])try{window[st].removeItem('dina_key');window[st].removeItem('dina_sess')}catch(e){}}
+function keepSess(r,keep){SESS={at:r.access_token,rt:r.refresh_token,exp:Date.now()+(r.expires_in||3600)*1000,keep};(keep?localStorage:sessionStorage).setItem('dina_sess',JSON.stringify(SESS))}
+let renewing=null;
+async function authHead(){
+ if(KEY)return{'x-agents-key':KEY};
+ if(!SESS)return{};
+ if(SESS.exp-Date.now()<90000){
+  renewing=renewing||(async()=>{
+   let cur=null;try{cur=JSON.parse(get('dina_sess')||'null')}catch(e){}
+   if(cur&&cur.exp-Date.now()>=90000){SESS=cur;return}
+   try{keepSess(await authReq('/token?grant_type=refresh_token',{refresh_token:(cur||SESS).rt}),SESS.keep)}
+   catch(e){if(e.status===400||e.status===401){e.status=401;e.message='Session expirée, reconnectez-vous'}throw e}
+  })().finally(()=>{renewing=null});
+  await renewing}
+ return{authorization:'Bearer '+SESS.at}}
+async function useKey(key,keep){wipe();SESS=null;KEY=key;(keep?localStorage:sessionStorage).setItem('dina_key',KEY);busy=false;await load(true)}
+function login(msg,mode){
  document.body.classList.add('out');$('#stop').hidden=true;$('#side').innerHTML='';URLB=DEFAULT_URL;
  const box=(inner)=>`<div class="card" style="max-width:420px;margin:6vh auto 0"><h2>DINA Atlas</h2>${msg?`<p role="alert" style="color:var(--ko)">${esc(msg)}</p>`:''}${inner}</div>`;
  const keep=`<p><label><input type="checkbox" id="rm" checked> Rester connecté sur cet appareil</label></p>`;
- if(mode==='lien'){
-  $('#app').innerHTML=box(`<p class="mut">Première connexion de ${esc(ctx.email)} : collez une seule fois votre clé d'accès. Ensuite, l'adresse et le mot de passe suffiront.</p><form id="lf"><label for="k">Clé d'accès</label><input type="password" id="k" autocomplete="off" required>${keep}<div class="row"><button class="btn main" id="go">Relier et entrer</button><button type="button" class="btn" id="back">Retour</button></div></form>`);
-  $('#back').onclick=()=>login();
-  $('#lf').onsubmit=e=>{e.preventDefault();act($('#go'),async()=>{const key=$('#k').value.trim();
-   const t=await fetch(DEFAULT_URL+'/state',{headers:{'x-agents-key':key}});if(!t.ok)throw new Error(t.status===401?'Clé refusée':'Serveur indisponible ('+t.status+')');
-   await authReq('/user',{data:{dina_key:key}},ctx.token,'PUT');await useKey(key,$('#rm').checked)})};
-  return}
  if(mode==='cle'){
   $('#app').innerHTML=box(`<form id="lf"><label for="k">Clé d'accès</label><input type="password" id="k" autocomplete="off" required>${keep}<div class="row"><button class="btn main" id="go">Se connecter</button><button type="button" class="btn" id="back">Adresse et mot de passe</button></div></form>`);
   $('#back').onclick=()=>login();
   $('#lf').onsubmit=e=>{e.preventDefault();act($('#go'),()=>useKey($('#k').value.trim(),$('#rm').checked))};
   return}
- $('#app').innerHTML=box(`<form id="lf"><label for="em">Adresse</label><input type="text" inputmode="email" id="em" name="username" autocomplete="username" autocapitalize="none" placeholder="prenom@dina.fr" required><p></p><label for="pw">Mot de passe</label><input type="password" id="pw" name="password" autocomplete="current-password" required>${keep}<div class="row"><button class="btn main" id="go">Se connecter</button></div></form><p style="margin:14px 0 0"><button type="button" class="lk" id="bk" style="margin:0">Se connecter avec une clé</button></p>`);
- $('#bk').onclick=()=>login('', 'cle');
+ $('#app').innerHTML=box(`<form id="lf"><label for="em">Adresse</label><input type="text" inputmode="email" id="em" name="username" autocomplete="username" autocapitalize="none" placeholder="prenom@dina.fr" required><p></p><label for="pw">Mot de passe</label><input type="password" id="pw" name="password" autocomplete="current-password" required>${keep}<div class="row"><button class="btn main" id="go">Se connecter</button></div></form>`);
  $('#lf').onsubmit=e=>{e.preventDefault();act($('#go'),async()=>{const email=$('#em').value.trim().toLowerCase(),keepIt=$('#rm').checked;
   const r=await authReq('/token?grant_type=password',{email,password:$('#pw').value});
-  const key=r.user&&r.user.user_metadata&&r.user.user_metadata.dina_key;
-  if(key){const t=await fetch(DEFAULT_URL+'/state',{headers:{'x-agents-key':key}});if(t.status!==401){await useKey(key,keepIt);return}login('Votre clé a changé. Collez la nouvelle.','lien',{email,token:r.access_token});return}
-  login('','lien',{email,token:r.access_token})})}}
-function logout(){try{localStorage.removeItem('dina_key');sessionStorage.removeItem('dina_key')}catch(e){}KEY='';S=null;login()}
+  const t=await fetch(DEFAULT_URL+'/state',{headers:{authorization:'Bearer '+r.access_token}});
+  if(!t.ok)throw new Error(t.status===401?"Ce compte n'est pas encore autorisé sur DINA Atlas":'Serveur indisponible ('+t.status+')');
+  wipe();KEY='';keepSess(r,keepIt);busy=false;await load(true)})}}
+function logout(){if(SESS&&SESS.at)fetch(AUTH+'/logout?scope=local',{method:'POST',headers:{apikey:PUB,authorization:'Bearer '+SESS.at}}).catch(()=>{});wipe();KEY='';SESS=null;S=null;login()}
 async function load(first){
  if(loading)return;loading=true;
  try{S=await api('state');S.approvals=S.approvals||[];S.tasks=S.tasks||[];S.prompts=S.prompts||[];S.messages=S.messages||[];S.runs=S.runs||[];S.audit=S.audit||[];S.schedule=S.schedule||{};S.real=S.real||{orders:0,client_messages:0};S.settings={daily_budget_usd:5,...(S.settings||{})};try{W=await api('ws');W.leads=W.leads||[];W.tasks=W.tasks||[];W.notes=W.notes||[];W.team=W.team||[];WERR=''}catch(e2){if(e2.status===401)throw e2;WERR=e2.message}lastOk=Date.now();online=true;render();if(!load.drv&&(DRV===null||Date.now()-(load.drvAt||0)>6e5)){load.drv=1;api('drive_list').then(r=>{DRV=r;DRV.docs=DRV.docs||[];DRVERR='';load.drvAt=Date.now();if(['home','etat','drive','docs'].includes(tab))render()}).catch(e=>{DRVERR=e.message;if(['home','etat','drive'].includes(tab))render()}).finally(()=>{load.drv=0})}if(FIRST===null){FIRST={};api('archive_index').then(r=>{FIRST=r||{};if(ARK_TABS.includes(tab))render()}).catch(()=>{FIRST=null})}}
- catch(e){online=false;if(e.status===401||!KEY){logout();if(e.status===401)login('Clé refusée');return}
+ catch(e){online=false;if(e.status===401||(!KEY&&!SESS)){const k=!!KEY;logout();if(e.status===401)login(k?'Clé refusée':'Session expirée, reconnectez-vous');return}
   if(!S)$('#app').innerHTML=`<div class="card" role="alert">${esc(e.message)}<div class="row"><button class="btn" id="rt">Réessayer</button><button class="btn" id="lo">Reconnexion</button></div></div>`,$('#rt').onclick=()=>load(),$('#lo').onclick=logout;
   else{toast(e.message);head();if(['home','dash','ia'].includes(tab))render()}}
  finally{loading=false}}
@@ -749,11 +756,11 @@ async function vAcces(){
  <div class="card"><b>Ajouter une personne</b><div class="row"><label>Nom <input type="text" id="un" maxlength="40"></label><label>Rôle <select id="ur"><option value="associe">Associé</option><option value="owner">Propriétaire</option><option value="drive">Robot Drive (synchronisation)</option></select></label><button class="btn ok" id="uc">Créer l'accès</button></div></div>`;
  if(newKey){$('#kc').onclick=()=>navigator.clipboard?.writeText(newKey).then(()=>toast('Clé copiée'));$('#kh').onclick=()=>{newKey=null;vAcces()}}
  $('#uc').onclick=e=>act(e.target,async()=>{const n=$('#un').value.trim();if(!n){toast('Nom requis');return}const r=await api('user_create',{name:n,role:$('#ur').value});newKey=r.key;await vAcces()});
- document.querySelectorAll('[data-rot]').forEach(b=>b.onclick=()=>act(b,async()=>{const self=+b.dataset.rot===+(S.me&&S.me.id);if(!confirm(self?"C'est votre propre clé. L'ancienne cessera de fonctionner partout ; cet appareil passera automatiquement à la nouvelle, notez-la pour vos autres appareils. Continuer ?":"L'ancienne clé cessera de fonctionner. Continuer ?"))return;const r=await api('user_rotate',{id:+b.dataset.rot});newKey=r.key;if(self&&r.key){KEY=r.key;try{if(localStorage.getItem('dina_key'))localStorage.setItem('dina_key',KEY);if(sessionStorage.getItem('dina_key'))sessionStorage.setItem('dina_key',KEY)}catch(e){}}await vAcces()}));
+ document.querySelectorAll('[data-rot]').forEach(b=>b.onclick=()=>act(b,async()=>{const self=+b.dataset.rot===+(S.me&&S.me.id);if(!confirm(self?"C'est votre propre clé. L'ancienne cessera de fonctionner partout ; cet appareil passera automatiquement à la nouvelle, notez-la pour vos autres appareils. Continuer ?":"L'ancienne clé cessera de fonctionner. Continuer ?"))return;const r=await api('user_rotate',{id:+b.dataset.rot});newKey=r.key;if(self&&r.key&&KEY){KEY=r.key;try{if(localStorage.getItem('dina_key'))localStorage.setItem('dina_key',KEY);if(sessionStorage.getItem('dina_key'))sessionStorage.setItem('dina_key',KEY)}catch(e){}}await vAcces()}));
  document.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>act(b,async()=>{await api('user_revoke',{id:+b.dataset.rev,active:b.dataset.act==='1'});await vAcces()}))}
-function poll(){setTimeout(async()=>{if(KEY&&!document.hidden&&!busy&&!editing()&&tab!=='acces')await load();poll()},['home','ia','agent','plan','feed'].includes(tab)?10000:30000)}
+function poll(){setTimeout(async()=>{if((KEY||SESS)&&!document.hidden&&!busy&&!editing()&&tab!=='acces')await load();poll()},['home','ia','agent','plan','feed'].includes(tab)?10000:30000)}
 applyTheme(LS_('dina_theme',null));$('#theme').onclick=()=>{const t=isDark()?'light':'dark';SS_('dina_theme',t);applyTheme(t)};$('#burger').onclick=()=>document.body.classList.toggle('nav');$('#scrim').onclick=()=>document.body.classList.remove('nav');
-if(KEY)load();else login();poll();
+if(KEY||SESS)load();else login('',location.hash==='#cle'?'cle':'');poll();
 </script>
 <script type="text/plain" id="gs">
 /**
