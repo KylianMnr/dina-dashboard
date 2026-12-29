@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DINA Hub</title>
+<title>DINA Atlas</title><meta name="theme-color" content="#4A2E2A"><meta name="robots" content="noindex,nofollow"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
 <style>
 :root{--bg:#F6F1E7;--card:#FFFFFF;--card2:#F1EADC;--ink:#10172E;--mut:#585E6E;--br:#0A2A8F;--or:#0B6F78;--gold:#B87F00;--ok:#0F7A3E;--ko:#C8102E;--info:#0B6F78;--line:#E2D8C4;--wn:#FBE7B5;--side:#10265F;--side2:#0A1A45;--sidei:#FFFFFF;--sidem:#C9D2EE;--tq:#17A2A6;--sand:#E9DCC2;--sha:0 1px 2px #10172e10,0 6px 18px #10172e0d}:root[data-theme=dark]{--bg:#0B0F1A;--card:#141A2A;--card2:#1B2236;--ink:#EDE8DD;--mut:#A9ABB8;--br:#E9DCC2;--or:#4CC9CC;--gold:#F1B517;--ok:#3CCB7F;--ko:#FF5A73;--info:#4CC9CC;--line:#283048;--wn:#4A3A0E;--side:#0B1430;--side2:#070D20;--sidei:#FFFFFF;--sidem:#A7B2D6;--tq:#4CC9CC;--sand:#E9DCC2;--sha:0 1px 2px #0008}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B0F1A;--card:#141A2A;--card2:#1B2236;--ink:#EDE8DD;--mut:#A9ABB8;--br:#E9DCC2;--or:#4CC9CC;--gold:#F1B517;--ok:#3CCB7F;--ko:#FF5A73;--info:#4CC9CC;--line:#283048;--wn:#4A3A0E;--side:#0B1430;--side2:#070D20;--sidei:#FFFFFF;--sidem:#A7B2D6;--tq:#4CC9CC;--sand:#E9DCC2;--sha:0 1px 2px #0008}}
@@ -125,14 +125,60 @@ aside{scrollbar-width:none;background:linear-gradient(180deg,var(--side) 0%,var(
 #theme{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:99px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;flex:none}#theme:hover{border-color:var(--or)}#theme svg{width:17px;height:17px}
 .st b{color:var(--br)}.ph h2{color:var(--br)}.act{border-left-color:var(--ko)}.act.calm{border-left-color:var(--ok)}
 .btn.ok{background:var(--ok);border-color:var(--ok)}
+
+/* Atlas DINA : sable, chocolat, or */
+:root,:root[data-theme=light]{--bg:#F5EFE6;--card:#FFFDF9;--card2:#F0E7D8;--ink:#1E1512;--mut:#6B5D55;--br:#4A2E2A;--or:#8A6420;--gold:#C8A96E;--ok:#4C6142;--ko:#A8321F;--line:#E4D8C4;--wn:#F7E7C4;--side:#4A2E2A;--side2:#2C1B18;--sidem:#D9C7B4;--tq:#C8A96E;--sha:0 8px 24px #4a2e2a12}
+:root[data-theme=dark]{--bg:#15100E;--card:#1F1815;--card2:#2A211D;--ink:#F1E9DC;--mut:#B8A99C;--br:#E8D8C3;--or:#D9B97C;--ok:#9DBB8C;--ko:#FF7A66;--line:#3A2E28;--side:#2C1B18;--side2:#150D0B}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15100E;--card:#1F1815;--card2:#2A211D;--ink:#F1E9DC;--mut:#B8A99C;--br:#E8D8C3;--or:#D9B97C;--ok:#9DBB8C;--ko:#FF7A66;--line:#3A2E28;--side:#2C1B18;--side2:#150D0B}}
+body{font-family:"Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,.ph h2,.brand b,.st b,.top h1{font-family:Fraunces,Georgia,serif!important}
+.shell{grid-template-columns:232px minmax(0,1fr)}
+main{max-width:none}
+.card,.st,.ag{border-radius:20px}
+.btn{border-radius:999px;font-weight:600;min-height:38px;padding:7px 16px}
+.btn.main{background:var(--br);color:var(--bg);border-color:var(--br)}
+.btn.ok{color:#fff}:root[data-theme=dark] .btn.ok{color:#14100E}
+.top::after{background:linear-gradient(90deg,var(--gold),var(--br))}
+.brand i{background:var(--gold);border-radius:50%;width:12px;height:12px;box-shadow:none}
+.ni[aria-current=page]{box-shadow:inset 3px 0 0 var(--gold)}
+.pin,.pins,#cost{display:none!important}
+.hello{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.kl{cursor:pointer;text-align:left;font:inherit;color:inherit}
+.stat{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chk{width:22px!important;height:22px;margin:1px 0 0;flex:none;accent-color:var(--ok)}
+.done b{text-decoration:line-through;color:var(--mut)}
+.qa{display:flex;gap:8px;margin-bottom:10px}.qa input{flex:1;min-width:0}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.fold{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--sha)}
+.fold:hover{border-color:var(--or)}.fold b{font:600 17px Fraunces,Georgia,serif;color:var(--br)}.fold span{font-size:13px;color:var(--mut)}
+.month{font:600 18px Fraunces,Georgia,serif;color:var(--br);margin:18px 0 8px;text-transform:capitalize}
+#tabbar{display:none}
+@media(max-width:860px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .stat{grid-template-columns:repeat(2,minmax(0,1fr))}
+ input,select,textarea{font-size:16px!important}
+ main{padding:14px 12px calc(92px + env(safe-area-inset-bottom))}
+ #tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ #tabbar button{background:none;border:0;font:600 11.5px "Instrument Sans",system-ui,sans-serif;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:46px;justify-content:center;cursor:pointer}
+ #tabbar button[aria-current=page]{color:var(--br)}
+ #tabbar svg{width:21px;height:21px}
+ #tabbar .plus svg{background:var(--br);color:var(--bg);border-radius:50%;padding:5px;width:30px;height:30px}
+ body.out #tabbar{display:none}
+ #burger{display:none}
+ #toast{bottom:84px}
+}
+#tabbar{margin:0}
+.li .tm.late-t{color:var(--ko)}
+@media(max-width:860px){.top h1{display:none}.qa{flex-wrap:wrap}.qa input#qt{flex:1 1 100%}.qa input#qdd{flex:1 1 0!important}}
 </style></head><body class="out">
-<div class="shell"><aside id="side" aria-label="Navigation"></aside><div class="scrim" id="scrim"></div><div class="mainw"><header class="top"><button id="burger" aria-label="Ouvrir le menu">☰</button><h1 id="pt">DINA Hub</h1><span class="sp"></span><input type="search" id="gq" class="gq" placeholder="Rechercher partout" aria-label="Recherche globale"><span class="sp"></span><button id="theme" aria-label="Changer de thème" title="Thème clair ou sombre"></button><span class="pill hide-s" id="sync" role="status"></span><span class="pill" id="cost"></span><button class="btn" id="stop" hidden></button></header>
-<main id="app"></main></div></div><div id="toast" role="status" aria-live="polite"></div>
+<div class="shell"><aside id="side" aria-label="Navigation"></aside><div class="scrim" id="scrim"></div><div class="mainw"><header class="top"><button id="burger" aria-label="Ouvrir le menu">☰</button><h1 id="pt">DINA Atlas</h1><span class="sp"></span><input type="search" id="gq" class="gq" placeholder="Rechercher partout" aria-label="Recherche globale"><span class="sp"></span><button id="theme" aria-label="Changer de thème" title="Thème clair ou sombre"></button><span class="pill hide-s" id="sync" role="status"></span><span class="pill" id="cost"></span><button class="btn" id="stop" hidden></button></header>
+<main id="app"></main></div></div><nav id="tabbar" aria-label="Navigation principale"></nav><div id="toast" role="status" aria-live="polite"></div>
 <dialog id="ed"><div id="edb"></div><div class="row"><button class="btn ok" id="eds">Enregistrer</button><button class="btn ko" id="edd">Supprimer</button><button class="btn" id="edx">Fermer</button></div></dialog>
 <dialog id="dlg"><div id="dlgb"></div><div class="row"><button class="btn" id="dlgc">Copier</button><button class="btn" id="dlgx">Fermer</button></div></dialog>
 <script>
 const DEFAULT_URL='https://osfxqudjkforfzfsdrub.supabase.co/functions/v1/agents';
-const AG={orchestrateur:"Chef d'orchestre",produit:'Produit',contenu:'Contenu',reseaux:'Réseaux',site:'Site',ventes:'Ventes',visuels:'Visuels',marketing:'Marketing',operations:'Opérations',prospection:'Prospection B2B & Événements',veille:'Veille concurrentielle',juridique:'Juridique & Conformité'};
+const AG={orchestrateur:"Chef d'orchestre",produit:'Produit',contenu:'Contenu',reseaux:'Communication',site:'Site',ventes:'Commercial',visuels:'Visuels',marketing:'Marketing',operations:'Dossiers',prospection:'Prospection B2B & Événements',veille:'Veille concurrentielle',juridique:'Juridique & Conformité'};
+const ACTIFS=['orchestrateur','ventes','marketing','reseaux','juridique','operations'];
 const POLES={'Produit & B2C':['produit','site'],'Ventes B2B':['prospection','ventes','marketing'],'Marque & communauté':['reseaux','contenu','visuels'],'Direction & opérations':['orchestrateur','operations','veille','juridique']};
 const KIND={publication:'Publication',message_client:'Message client',decision:'Décision',prix_ou_promo:'Prix / promo',budget:'Budget',juridique:'Juridique',projet:'Projet proposé',prospection:'Prospect B2B',evenement:'Événement (vente sur place)',autre:'Autre',prompt_change:"Amélioration d'agent"};
 const RISK={prix_ou_promo:'Commercial',budget:'Opérationnel',juridique:'Opérationnel',message_client:'Commercial',publication:'Éditorial',projet:'Éditorial',prospection:'Commercial',evenement:'Commercial',decision:'Opérationnel',autre:'Éditorial',prompt_change:'Opérationnel'};
@@ -162,7 +208,7 @@ async function act(btn,fn){if(busy)return;busy=true;if(btn)btn.disabled=true;try
 const editing=()=>document.activeElement&&document.activeElement.matches('textarea,input,select')||$('#dlg').open||$('#ed').open;
 function login(msg){
  document.body.classList.add('out');$('#stop').hidden=true;$('#side').innerHTML='';
- $('#app').innerHTML=`<div class="card" style="max-width:520px;margin:0 auto"><h2>Connexion</h2>${msg?`<p role="alert" style="color:var(--ko)">${esc(msg)}</p>`:''}<p class="mut">Votre clé personnelle vous est remise par le propriétaire. Elle n'est envoyée qu'au serveur DINA, dont l'adresse est fixée dans le Hub et ne peut pas être modifiée.</p>
+ $('#app').innerHTML=`<div class="card" style="max-width:520px;margin:0 auto"><h2>DINA Atlas</h2>${msg?`<p role="alert" style="color:var(--ko)">${esc(msg)}</p>`:''}<p class="mut">Votre clé personnelle vous est remise par le propriétaire. Elle n'est envoyée qu'au serveur DINA, dont l'adresse est fixée dans le Hub et ne peut pas être modifiée.</p>
  <p class="mut" style="font-size:12px">Serveur : ${esc(new URL(DEFAULT_URL).host)}</p>
  <label for="k">Clé d'accès</label><input type="password" id="k" autocomplete="current-password"><br><br>
  <label><input type="checkbox" id="rm"> Rester connecté sur cet appareil</label>
@@ -174,7 +220,7 @@ function login(msg){
 function logout(){try{localStorage.removeItem('dina_key');sessionStorage.removeItem('dina_key')}catch(e){}KEY='';S=null;login()}
 async function load(first){
  if(loading)return;loading=true;
- try{S=await api('state');S.approvals=S.approvals||[];S.tasks=S.tasks||[];S.prompts=S.prompts||[];S.messages=S.messages||[];S.runs=S.runs||[];S.audit=S.audit||[];S.schedule=S.schedule||{};S.real=S.real||{orders:0,client_messages:0};S.settings={daily_budget_usd:5,...(S.settings||{})};try{W=await api('ws');W.leads=W.leads||[];W.tasks=W.tasks||[];W.notes=W.notes||[];W.team=W.team||[];WERR=''}catch(e2){if(e2.status===401)throw e2;WERR=e2.message}lastOk=Date.now();online=true;render();if(!load.drv&&(DRV===null||Date.now()-(load.drvAt||0)>6e5)){load.drv=1;api('drive_list').then(r=>{DRV=r;DRV.docs=DRV.docs||[];DRVERR='';load.drvAt=Date.now();if(['home','etat','drive'].includes(tab))render()}).catch(e=>{DRVERR=e.message;if(['home','etat','drive'].includes(tab))render()}).finally(()=>{load.drv=0})}if(FIRST===null){FIRST={};api('archive_index').then(r=>{FIRST=r||{};if(ARK_TABS.includes(tab))render()}).catch(()=>{FIRST=null})}}
+ try{S=await api('state');S.approvals=S.approvals||[];S.tasks=S.tasks||[];S.prompts=S.prompts||[];S.messages=S.messages||[];S.runs=S.runs||[];S.audit=S.audit||[];S.schedule=S.schedule||{};S.real=S.real||{orders:0,client_messages:0};S.settings={daily_budget_usd:5,...(S.settings||{})};try{W=await api('ws');W.leads=W.leads||[];W.tasks=W.tasks||[];W.notes=W.notes||[];W.team=W.team||[];WERR=''}catch(e2){if(e2.status===401)throw e2;WERR=e2.message}lastOk=Date.now();online=true;render();if(!load.drv&&(DRV===null||Date.now()-(load.drvAt||0)>6e5)){load.drv=1;api('drive_list').then(r=>{DRV=r;DRV.docs=DRV.docs||[];DRVERR='';load.drvAt=Date.now();if(['home','etat','drive','docs'].includes(tab))render()}).catch(e=>{DRVERR=e.message;if(['home','etat','drive'].includes(tab))render()}).finally(()=>{load.drv=0})}if(FIRST===null){FIRST={};api('archive_index').then(r=>{FIRST=r||{};if(ARK_TABS.includes(tab))render()}).catch(()=>{FIRST=null})}}
  catch(e){online=false;if(e.status===401||!KEY){logout();if(e.status===401)login('Clé refusée');return}
   if(!S)$('#app').innerHTML=`<div class="card" role="alert">${esc(e.message)}<div class="row"><button class="btn" id="rt">Réessayer</button><button class="btn" id="lo">Reconnexion</button></div></div>`,$('#rt').onclick=()=>load(),$('#lo').onclick=logout;
   else{toast(e.message);head();if(['home','dash','ia'].includes(tab))render()}}
@@ -184,19 +230,18 @@ function head(){
  const pct=set.daily_budget_usd>0?Math.min(100,S.spent_today/set.daily_budget_usd*100):(S.spent_today>0?100:0);
  $('#cost').innerHTML=`${S.spent_today.toFixed(2)} $ / ${set.daily_budget_usd} $ aujourd'hui`;$('#cost').className='pill'+(pct>=80?' al':'');$('#cost').onclick=()=>go('budget');$('#cost').style.cursor='pointer';
  $('#sync').innerHTML=`<span class="live ${online?'':'off'}"></span>${online?'Synchronisé '+ph(new Date(lastOk)):'Hors ligne, dernière synchro '+ph(new Date(lastOk))}${WERR?' · espace de travail non synchronisé':''}`;
- const st=$('#stop');st.hidden=false;st.textContent=set.kill_switch?'Reprendre les agents':'Tout arrêter';st.className='btn '+(set.kill_switch?'ok':'ko');
+ const st=$('#stop');st.hidden=!!set.kill_switch;st.textContent=set.kill_switch?'Reprendre les agents':'Tout arrêter';st.className='btn '+(set.kill_switch?'ok':'ko');
  st.onclick=()=>act(st,async()=>{if(!set.kill_switch&&!confirm("Arrêt d'urgence : plus aucune nouvelle mission, et les tâches en cours s'arrêtent à la prochaine étape. Continuer ?"))return;await api('settings',{kill_switch:!set.kill_switch});toast(set.kill_switch?'Agents relancés':'Agents arrêtés');await load()})}
 const ARK_TABS=['livrables','historique','journal'],LIM={approvals:200,tasks:150,audit:80};
 // V4 : navigation en cinq espaces
 const NAV=[
- ['Pilotage',[['home',"Vue d'ensemble"],['recherche','Recherche']]],
- ['IA et automatisations',[['ia','Centre des IA'],['plan','Planning et automatisations'],['feed','Activité en direct'],['agents','Consignes et prompts']]],
- ['Projets et exécution',[['valider','À valider'],['travail','Missions'],['livrables','Livrables'],['demander','Nouvelle demande'],['espace','Tâches et notes'],['historique','Historique des validations']]],
- ['Activités et ressources',[['pole:marque','Marque et communauté'],['pole:produit','Produit et site'],['pole:commercial','Développement commercial'],['pole:direction','Veille, juridique, opérations'],['drive','Drive DINA']]],
- ['Administration et système',[['budget','Budget et consommation'],['etat','État des services'],['journal','Journal'],['acces','Accès']]]];
-const PAGES={recherche:['Recherche','Missions, validations, tâches, notes, prospects, événements et documents Drive, depuis un seul champ.'],home:['Pilotage','Ce qui se passe, ce qui vous attend et ce que coûte le système.'],ia:['Centre des IA','État, activité et performance de chaque agent. Cliquez sur un agent pour le détail.'],plan:['Planning et automatisations','Quand les agents travaillent seuls, et ce qui est prévu.'],feed:['Activité en direct','Dernières exécutions des agents.'],agents:['Consignes et prompts',"Versions des consignes de chaque agent et améliorations proposées."],valider:['À valider',"Ce que les agents vous soumettent. Ils n'ont aucun moyen de publier, d'envoyer ou de payer : c'est vous qui agissez après validation."],travail:['Missions','Travail des agents en file, en cours, en attente de validation ou en échec.'],livrables:['Livrables','Résultats terminés des agents, par mois et par jour.'],demander:['Nouvelle demande',"Confier un travail à un agent ou au chef d'orchestre."],espace:['Tâches et notes',"Le travail de l'équipe : tâches partagées et notes."],historique:['Historique des validations','Décisions passées, par mois et par jour.'],pipeline:['Pipeline des prospects','Suivi commercial détaillé, étape par étape.'],drive:['Drive DINA','Documents lus par les agents, synchronisés automatiquement.'],budget:['Budget et consommation','Dépenses IA estimées et plafond journalier appliqué par le serveur.'],etat:['État des services','Connexions et automatismes, tels que cette page peut les constater.'],journal:['Journal','Qui a fait quoi sur le Hub, par mois et par jour.'],acces:['Accès','Personnes, rôles et clés.']};
+ ['Travail',[['home',"Aujourd'hui"],['route','Feuille de route'],['espace','Tâches et notes'],['valider','À valider']]],
+ ['Projet',[['docs','Documents'],['site','Site et marque'],['pipeline','Commercial']]],
+ ['Agents',[['demander','Demander à un agent'],['ia','Les 6 agents'],['livrables','Livrables']]],
+ ['Réglages',[['recherche','Recherche'],['travail','Missions'],['plan','Planning des agents'],['agents','Consignes'],['historique','Historique'],['drive','Synchro Drive'],['budget','Budget IA'],['etat','État des services'],['journal','Journal'],['acces','Accès']]]];
+const PAGES={route:['Feuille de route','Les priorités et leurs dates. Les dates restent à confirmer après la réunion du 30 décembre.'],docs:['Documents','Les dossiers du Drive DINA et les documents suivis.'],site:['Site et marque','Ce qui est en ligne et ce qu\'il reste à faire.'],recherche:['Recherche','Missions, validations, tâches, notes, prospects, événements et documents Drive, depuis un seul champ.'],home:['Aujourd\'hui','Ce qui est à faire, par qui et pour quand.'],ia:['Centre des IA','État, activité et performance de chaque agent. Cliquez sur un agent pour le détail.'],plan:['Planning et automatisations','Quand les agents travaillent seuls, et ce qui est prévu.'],feed:['Activité en direct','Dernières exécutions des agents.'],agents:['Consignes et prompts',"Versions des consignes de chaque agent et améliorations proposées."],valider:['À valider',"Ce que les agents vous soumettent. Ils n'ont aucun moyen de publier, d'envoyer ou de payer : c'est vous qui agissez après validation."],travail:['Missions','Travail des agents en file, en cours, en attente de validation ou en échec.'],livrables:['Livrables','Résultats terminés des agents, par mois et par jour.'],demander:['Nouvelle demande',"Confier un travail à un agent ou au chef d'orchestre."],espace:['Tâches et notes',"Le travail de l'équipe : tâches partagées et notes."],historique:['Historique des validations','Décisions passées, par mois et par jour.'],pipeline:['Commercial','Prospects et événements, suivis par le responsable commercial.'],drive:['Drive DINA','Documents lus par les agents, synchronisés automatiquement.'],budget:['Budget et consommation','Dépenses IA estimées et plafond journalier appliqué par le serveur.'],etat:['État des services','Connexions et automatismes, tels que cette page peut les constater.'],journal:['Journal','Qui a fait quoi sur le Hub, par mois et par jour.'],acces:['Accès','Personnes, rôles et clés.']};
 const PL={marque:{t:'Marque et communauté',d:'Contenu, réseaux sociaux et visuels : ce que préparent les agents et ce qui attend votre accord.',a:['contenu','reseaux','visuels']},produit:{t:'Produit et site',d:'Catalogue, fiches produits et site e-commerce.',a:['produit','site']},commercial:{t:'Développement commercial',d:'Prospection B2B, ventes, marketing, objectifs et pipeline.',a:['prospection','ventes','marketing']},direction:{t:'Veille, juridique et opérations',d:'Coordination, veille concurrentielle, conformité et organisation.',a:['orchestrateur','veille','juridique','operations']}};
-const BACK={agent:['ia','Centre des IA'],pipeline:['pole:commercial','Développement commercial']};
+const BACK={agent:['ia','Centre des IA'],};
 let SEL=null,SQ='',PREV=null,tfp='',tfd='',tfq='';
 const agPole=a=>(Object.values(PL).find(p=>p.a.includes(a))||{}).t||'';
 const rel=d=>{if(!d)return '';const m=Math.round((Date.now()-new Date(d))/60000);if(m<1)return "à l'instant";if(m<60)return `il y a ${m} min`;const h=Math.round(m/60);if(h<24)return `il y a ${h} h`;return `il y a ${Math.round(h/24)} j`};
@@ -227,35 +272,109 @@ $('#gq').oninput=e=>{SQ=e.target.value;if(!SQ.trim()&&tab==='recherche'){const p
 $('#gq').onkeydown=e=>{if(e.key==='Escape'){e.target.value='';e.target.dispatchEvent(new Event('input'))}};
 
 function goKey(k){k.startsWith('pole:')?go('pole',k.slice(5)):go(k)}
-const navKey=()=>tab==='agent'?'ia':tab==='pipeline'?'pole:commercial':tab==='pole'?'pole:'+SEL:tab==='dash'?'home':tab;
+const navKey=()=>tab==='agent'?'ia':tab==='pole'?'pole:'+SEL:tab==='dash'?'home':tab;
 function sysAlerts(){const a=[],set=S.settings;
  if(!online)a.push(['Serveur injoignable','Dernière synchro '+ph(new Date(lastOk)),'etat']);
- if(set.kill_switch)a.push(['Agents arrêtés',"L'arrêt d'urgence est actif",'etat']);
+ 
  if(WERR)a.push(['Espace de travail non synchronisé',WERR,'etat']);
  if(DRV&&driveLate())a.push(['Drive non synchronisé','Aucune synchro depuis plus de 40 minutes','drive']);
  if(set.daily_budget_usd>0&&S.spent_today>=set.daily_budget_usd*.8)a.push(['Budget du jour presque atteint',`${S.spent_today.toFixed(2)} $ sur ${set.daily_budget_usd} $`,'budget']);
  return a}
 const LS_=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},SS_=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let PINS=LS_('dina_pins',[]),GOPEN=LS_('dina_groups',[]);
+let PINS=[],GOPEN=LS_('dina_groups_atlas',['Travail','Projet','Agents']);
 const PINSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9a2 2 0 0 1-1.1-1.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
 const PINON='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.8a2 2 0 0 0-1.1-1.8l-1.8-.9a2 2 0 0 1-1.1-1.8V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>';
 function nav(pend){
- const own=S.me.role==='owner',cur=navKey(),fail=stats().failed,al=sysAlerts().length;
+ const own=S.me.role==='owner',cur=navKey(),fail=0,al=sysAlerts().length;
  const bd={valider:pend.length?`<span class="bd">${pend.length}</span>`:'',travail:fail?`<span class="bd" title="échecs sur 7 jours">${fail}</span>`:'',etat:al?`<span class="bd">${al}</span>`:''};
  const ALL=NAV.flatMap(([,it])=>it).filter(([k])=>k!=='acces'||own),lab=Object.fromEntries(ALL);
  PINS=PINS.filter(k=>lab[k]);
  const item=(k,l)=>{const on=PINS.includes(k);return `<div class="nr"><button class="ni" data-nav="${k}" ${cur===k?'aria-current="page"':''}>${esc(l)}${bd[k]||''}</button><button class="pin ${on?'on':''}" data-pin="${k}" aria-label="${on?'Désépingler':'Épingler'} ${esc(l)}" title="${on?'Désépingler':'Épingler'}">${on?PINON:PINSVG}</button></div>`};
  const pins=PINS.length?`<div class="pins"><div class="pinlbl">Épinglés</div>${PINS.map(k=>item(k,lab[k])).join('')}</div>`:'';
- $('#side').innerHTML=`<div class="brand" id="brand" title="Pilotage"><i></i><b>DINA</b><span>Hub</span></div>`+pins+NAV.map(([g,it],gi)=>{const its=it.filter(([k])=>k!=='acces'||own),open=GOPEN.includes(g),has=its.some(([k])=>k===cur),cnt=its.reduce((n,[k])=>n+(bd[k]?1:0),0);
+ $('#side').innerHTML=`<div class="brand" id="brand" title="Pilotage"><i></i><b>DINA</b><span>Atlas</span></div>`+pins+NAV.map(([g,it],gi)=>{const its=it.filter(([k])=>k!=='acces'||own),open=GOPEN.includes(g),has=its.some(([k])=>k===cur),cnt=its.reduce((n,[k])=>n+(bd[k]?1:0),0);
   return `<button class="ng" data-g="${esc(g)}" aria-expanded="${open}" aria-controls="ng${gi}">${esc(g)}${!open&&has?'<span class="ad" title="page ouverte ici"></span>':''}${!open&&cnt?`<span class="ni" style="padding:0;width:auto"><span class="bd" style="margin:0">${cnt}</span></span>`:''}<span class="cv">▶</span></button><div class="ngb ${open?'open':''}" id="ng${gi}">${its.map(([k,l])=>item(k,l)).join('')}</div>`}).join('')+`<div class="sfoot"><b>${esc(S.me.name)}</b>${S.me.role==='owner'?'Propriétaire':'Associé'}<br><button id="out">Déconnexion</button></div>`;
  $('#side').querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>goKey(b.dataset.nav));
- $('#side').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;GOPEN=GOPEN.includes(g)?GOPEN.filter(x=>x!==g):[...GOPEN,g];SS_('dina_groups',GOPEN);nav(S.approvals.filter(a=>a.status==='pending'))});
+ $('#side').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;GOPEN=GOPEN.includes(g)?GOPEN.filter(x=>x!==g):[...GOPEN,g];SS_('dina_groups_atlas',GOPEN);nav(S.approvals.filter(a=>a.status==='pending'))});
  $('#side').querySelectorAll('[data-pin]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.pin;PINS=PINS.includes(k)?PINS.filter(x=>x!==k):[...PINS,k];SS_('dina_pins',PINS);nav(S.approvals.filter(a=>a.status==='pending'));toast(PINS.includes(k)?'Épinglé en haut du menu':'Désépinglé')});
- $('#brand').onclick=()=>go('home');$('#out').onclick=logout}
+ $('#brand').onclick=()=>go('home');$('#out').onclick=logout;tabbar(cur)}
 // Thème clair / sombre
 const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 function applyTheme(t){if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;const b=$('#theme');if(b){b.innerHTML=isDark()?SUN:MOON;b.title=isDark()?'Passer en thème clair':'Passer en thème sombre';b.setAttribute('aria-label',b.title)}}
+
+// ===== Atlas DINA =====
+const DRIVE={racine:'1dIxdjpFldSSOzWWUE3xiYIynJ5iE7r1O'};
+const FOLD=[['DINA CRÉATION','Tout le projet','https://drive.google.com/drive/folders/1dIxdjpFldSSOzWWUE3xiYIynJ5iE7r1O'],
+ ['Entreprise','Administratif et organisation','https://drive.google.com/drive/folders/1Gm0uKVZIvbNNODF7LbLPnMWnABduXTG9'],
+ ['Création','Visuels, photos, produits','https://drive.google.com/drive/folders/1wGjj4OURKpBXZoZVzEzpRDRBlKiBg0Vo'],
+ ['Catalogue produits','Tableur des pièces','https://docs.google.com/spreadsheets/d/1hE-v7cY-HdhV48DRfsOvVEhxkH187q5XO793v7DAtnE/edit'],
+ ['Dernier brief','Préparation de réunion','https://docs.google.com/document/d/108p-_Z3ddpB-vSjabDEQGuWbJebbrckA1yeBu-u2_bo/edit'],
+ ['Archives','Anciennes versions','https://drive.google.com/drive/folders/1rFLbKhxIvUJrgNBq5RNlRSQj2YEZgdR0']];
+const folders_=()=>`<div class="folders">${FOLD.map(([t,d,u])=>`<a class="fold" href="${u}" target="_blank" rel="noopener noreferrer"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('')}</div>`;
+const MARK='[feuille de route]';
+const ROUTE=[['Nom de domaine : vérifier les noms libres et réserver','2027-01-05','urgent','Choisir 2 ou 3 noms, vérifier qu\'ils sont libres, réserver.'],
+ ['Site : fixer les pages et les textes','2027-01-15','high','Structure du site validée. Les photos viennent ensuite.'],
+ ['Photos : liste des pièces puis séance','2027-01-31','high','Sans attendre la brodeuse : photographier ce qui est déjà disponible.'],
+ ['Business plan','2027-02-15','high','Activité, offre, organisation, rôles.'],
+ ['Prévisionnel financier','2027-02-15','high','Coûts du matériel, prix, seuil de rentabilité.'],
+ ['Mise en ligne du site complet avec photos et prix','2027-02-28','high','Prix fixés et photos intégrées.']];
+const isMine=t=>t.assignee===S.me.name;
+const byDue=(a,b)=>String(a.due_date||'9999').localeCompare(String(b.due_date||'9999'));
+const jours=(d,today)=>Math.round((new Date(d+'T12:00:00Z')-new Date(today+'T12:00:00Z'))/864e5);
+function dueTxt(t,today){if(!t.due_date)return 'sans date';const n=jours(t.due_date,today);if(t.status==='done')return dm(t.due_date+'T12:00:00Z');return n<0?`en retard de ${-n} j`:n===0?"aujourd'hui":n===1?'demain':n<=14?`dans ${n} j`:dm(t.due_date+'T12:00:00Z')}
+function taskLi(t,today){const late=t.due_date&&t.due_date<today&&t.status!=='done';return `<div class="li ${t.status==='done'?'done':''}"><input type="checkbox" class="chk" data-done="${esc(t.id)}" ${t.status==='done'?'checked':''} aria-label="Marquer terminé : ${esc(t.title)}"><div class="tx"><button class="lb" data-te="${esc(t.id)}"><b>${esc(t.title)}</b></button><span class="mut">${esc(t.assignee||'non attribuée')} · ${esc(lab(TS,t.status))}</span></div><span class="tm ${late?'late-t':''}">${esc(dueTxt(t,today))}</span></div>`}
+function bindTasks(){document.querySelectorAll('#v [data-te]').forEach(b=>b.onclick=()=>{const t=W.tasks.find(x=>String(x.id)===b.dataset.te);if(t)taskForm(t)});
+ document.querySelectorAll('#v [data-done]').forEach(i=>i.onchange=()=>act(i,async()=>{await wsSave('dina_tasks',+i.dataset.done||i.dataset.done,{status:i.checked?'done':'todo'});toast(i.checked?'Terminé':'Remis à faire')}))}
+let QOWN='';
+function vAuj(pend){
+ if(!W){$('#v').innerHTML=wsMissing()+folders_();return}
+ const today=pd(S.server_now),week=pd(new Date(new Date(S.server_now).getTime()+7*864e5));
+ const open=W.tasks.filter(t=>t.status!=='done'),late=open.filter(t=>t.due_date&&t.due_date<today),soon=open.filter(t=>t.due_date&&t.due_date>=today&&t.due_date<=week),rev=open.filter(t=>t.status==='review');
+ const list=open.filter(t=>!QOWN||t.assignee===QOWN).sort(byDue);
+ const kp=(v,l,go_,al)=>`<button class="st kl ${al&&v?'al':''}" data-go="${go_}"><b>${v}</b><span>${l}</span></button>`;
+ const notes=[...W.notes].slice(0,4);
+ const al=sysAlerts();
+ $('#v').innerHTML=`<div class="stat">${kp(open.length,'tâches ouvertes','espace')}${kp(late.length,'en retard','espace',true)}${kp(soon.length,'à faire sous 7 jours','route')}${kp(pend.length+rev.length,'à valider','valider')}</div>
+ ${al.length?`<div class="card act">${al.map(([t,d])=>`<div class="li"><span class="dot ko"></span><div class="tx"><b>${esc(t)}</b><span class="mut">${esc(d)}</span></div></div>`).join('')}</div>`:''}
+ <div class="g2" style="margin-bottom:14px">
+  <div class="card"><div class="sec">Priorités<button class="lk" data-go="espace">Tout voir</button></div>
+   <form class="qa" id="qf"><input type="text" id="qt" maxlength="200" placeholder="Ajouter une tâche" aria-label="Ajouter une tâche"><input type="date" id="qdd" aria-label="Échéance" style="width:auto;flex:0 1 150px"><button class="btn main">Ajouter</button></form>
+   <div class="hello"><select id="qo" aria-label="Voir les tâches de"><option value="">Toute l'équipe</option>${(W.team||[]).map(n=>`<option ${n===QOWN?'selected':''}>${esc(n)}</option>`).join('')}</select></div>
+   ${list.slice(0,10).map(t=>taskLi(t,today)).join('')||'<div class="empty">Aucune tâche. Ajoutez la première ou ouvrez la feuille de route.</div>'}</div>
+  <div class="card"><div class="sec">Notes de l'équipe<button class="lk" id="nnew">Nouvelle note</button></div>${notes.map(n=>`<div class="li"><span class="dot q"></span><div class="tx"><button class="lb" data-ne="${esc(n.id)}"><b>${esc(n.title||'Sans titre')}</b></button><span class="mut">${esc(String(n.content||'').slice(0,90))}</span></div></div>`).join('')||'<div class="empty">Aucune note.</div>'}</div>
+ </div>
+ <div class="sec">Documents du Drive</div>${folders_()}`;
+ bindTasks();bindLinks($('#v'));
+ $('#qo').onchange=e=>{QOWN=e.target.value;render()};
+ $('#nnew').onclick=()=>noteForm();
+ document.querySelectorAll('#v [data-ne]').forEach(b=>b.onclick=()=>noteForm(W.notes.find(x=>String(x.id)===b.dataset.ne)));
+ $('#qf').onsubmit=e=>{e.preventDefault();act(e.submitter,async()=>{const t=$('#qt').value.trim();if(!t){toast('Écrivez la tâche');return}await wsSave('dina_tasks',null,{title:t,status:'todo',priority:'normal',assignee:QOWN||S.me.name,due_date:$('#qdd').value||null});toast('Tâche ajoutée')})}}
+function vRoute(){
+ if(!W){$('#v').innerHTML=wsMissing();return}
+ const today=pd(S.server_now),T=W.tasks.filter(t=>t.due_date).sort(byDue),has=W.tasks.some(t=>String(t.description||'').includes(MARK));
+ const g={};T.forEach(t=>(g[t.due_date.slice(0,7)]??=[]).push(t));
+ $('#v').innerHTML=(has?'':`<div class="card"><h3>Créer la feuille de route proposée</h3>${ROUTE.map(r=>`<div class="li"><span class="dot q"></span><div class="tx"><b>${esc(r[0])}</b></div><span class="tm">${esc(dm(r[1]+'T12:00:00Z'))}</span></div>`).join('')}<div class="row"><button class="btn main" id="mkr">Créer ces 6 tâches</button></div><p class="mut">Les tâches vous sont attribuées. Dates et responsables restent modifiables.</p></div>`)+
+  (Object.keys(g).sort().map(m=>`<div class="month">${esc(mlab(m))}</div><div class="card">${g[m].map(t=>taskLi(t,today)).join('')}</div>`).join('')||(has?'<div class="card empty">Aucune tâche datée.</div>':''));
+ bindTasks();
+ if($('#mkr'))$('#mkr').onclick=e=>act(e.target,async()=>{for(const [title,due_date,priority,d] of ROUTE){if(W.tasks.some(t=>t.title===title))continue;const r=await api('ws_save',{table:'dina_tasks',fields:{title,due_date,priority,status:'todo',assignee:S.me.name,description:d+' '+MARK}});W.tasks.unshift(r.item)}toast('Feuille de route créée');render()})}
+function vDocs(){
+ const D=(DRV&&DRV.docs)||[];
+ $('#v').innerHTML=folders_()+`<div class="card"><div class="sec">Documents suivis (${D.length})<button class="lk" data-go="drive">Synchro Drive</button></div><input type="text" id="dfq" placeholder="Chercher un document" aria-label="Chercher un document" value="${esc(dq)}"><div id="dl"></div></div>`;
+ const draw=()=>{const q=dq.toLowerCase(),r=D.filter(d=>!q||(d.name+' '+(d.path||'')+' '+(d.summary||'')).toLowerCase().includes(q));
+  $('#dl').innerHTML=r.slice(0,60).map(d=>`<div class="li"><span class="dot q"></span><div class="tx">${/^https:\/\//.test(d.url||'')?`<a class="lb" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(d.name)}</b></a>`:`<b>${esc(d.name)}</b>`}<span class="mut">${esc(d.path||'')}</span></div></div>`).join('')||`<div class="empty">${D.length?'Aucun résultat.':'Aucun document synchronisé pour l\'instant. Les dossiers ci-dessus ouvrent le Drive directement.'}</div>`};
+ draw();$('#dfq').oninput=e=>{dq=e.target.value;draw()};bindLinks($('#v'))}
+function vSite(){
+ $('#v').innerHTML=`<div class="folders"><a class="fold" href="https://kylianmnr.github.io/dina-site/" target="_blank" rel="noopener noreferrer"><b>Voir le site</b><span>Vitrine en ligne, sans prix ni commande</span></a><a class="fold" href="https://kylianmnr.github.io/dina-site/#/histoire" target="_blank" rel="noopener noreferrer"><b>Notre histoire</b><span>Texte actuel, à enrichir avec le pourquoi</span></a></div>
+ <div class="card"><div class="sec">À faire</div>${['Nom de domaine','Pages et textes','Photos des pièces','Prix','Mise en ligne complète'].map(x=>`<div class="li"><span class="dot q"></span><div class="tx"><b>${x}</b></div></div>`).join('')}<div class="row"><button class="btn main" data-go="route">Voir les dates</button></div></div>`;
+ bindLinks($('#v'))}
+// Demander sans coût API : le texte se colle dans Claude
+const ROLE={orchestrateur:"Tu coordonnes : reformule la demande, découpe-la et dis qui fait quoi.",ventes:"Tu aides le responsable commercial : suivi, argumentaires, réponses.",marketing:"Tu prépares offres, campagnes et partenariats.",reseaux:"Tu prépares posts, légendes et scripts de vidéos.",juridique:"Tu repères les points juridiques à vérifier et les sources officielles.",operations:"Tu structures les dossiers : business plan, prévisionnel, organisation, délais."};
+const promptClaude=(a,t)=>`Tu es l'agent ${AG[a]} de DINA, marque d'objets, vêtements et cadeaux personnalisés (collections Nèg Marron et Madagascar).\n${ROLE[a]||''}\nRègles : français, pas de tiret cadratin, aucun prix ni délai inventé (écris [À FIXER]), rien n'est envoyé ni publié sans accord. Documents dans le Drive, dossier DINA CRÉATION.\n\nDemande :\n${t}`;
+function tabbar(cur){const I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+ const B=[['home',"Aujourd'hui",'<path d="M3 11l9-8 9 8v10H3z"/>'],['espace','Tâches','<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>'],['+','Ajouter','<path d="M12 5v14M5 12h14"/>'],['docs','Documents','<path d="M6 2h8l5 5v15H6zM14 2v5h5"/>'],['menu','Menu','<path d="M4 7h16M4 12h16M4 17h16"/>']];
+ $('#tabbar').innerHTML=B.map(([k,l,d])=>`<button data-tb="${k}" class="${k==='+'?'plus':''}" ${cur===k?'aria-current="page"':''}>${I(d)}${l}</button>`).join('');
+ $('#tabbar').querySelectorAll('[data-tb]').forEach(b=>b.onclick=()=>{const k=b.dataset.tb;if(k==='menu')document.body.classList.toggle('nav');else if(k==='+'){document.body.classList.remove('nav');taskForm()}else go(k)})}
+
 function render(){
  document.body.classList.remove('out');
  const pend=S.approvals.filter(a=>a.status==='pending');
@@ -264,12 +383,12 @@ function render(){
  if(tab==='agent'&&!AG[SEL])tab='ia';
  nav(pend);head();
  const P=tab==='pole'?[PL[SEL].t,PL[SEL].d]:tab==='agent'?[AG[SEL],agPole(SEL)]:PAGES[tab]||PAGES.home;
- const grp=(NAV.find(([,it])=>it.some(([k])=>k===navKey()))||['DINA Hub'])[0];
- $('#pt').textContent=grp;document.title=P[0]+' · DINA Hub';
+ const grp=(NAV.find(([,it])=>it.some(([k])=>k===navKey()))||['DINA Atlas'])[0];
+ $('#pt').textContent=grp;document.title=P[0]+' · DINA Atlas';
  const bk=BACK[tab];
  $('#app').innerHTML=`<div class="ph">${bk?`<button class="lk" id="bk" style="margin-bottom:6px">← ${esc(bk[1])}</button>`:''}<h2>${esc(P[0])}</h2><p>${esc(P[1])}</p></div><div id="v"></div>`;
  if(bk)$('#bk').onclick=()=>goKey(bk[0]);
- const f={recherche:vRecherche,home:vPilot,ia:vIA,agent:()=>vAgent(SEL),pole:()=>vPole(SEL),budget:vBudget,etat:vEtat,dash:vPilot,plan:()=>vHub('plan'),feed:()=>vHub('feed'),pipeline:vPipe,espace:vEspace,valider:vValider,demander:vDemander,travail:vTravail,livrables:vLivrables,agents:vAgents,historique:vHist,journal:vJournal,acces:vAcces,drive:vDrive}[tab];
+ const f={recherche:vRecherche,home:vAuj,route:vRoute,docs:vDocs,site:vSite,ia:vIA,agent:()=>vAgent(SEL),pole:()=>vPole(SEL),budget:vBudget,etat:vEtat,dash:vPilot,plan:()=>vHub('plan'),feed:()=>vHub('feed'),pipeline:vPipe,espace:vEspace,valider:vValider,demander:vDemander,travail:vTravail,livrables:vLivrables,agents:vAgents,historique:vHist,journal:vJournal,acces:vAcces,drive:vDrive}[tab];
  if(!f){tab='home';return render()}f(pend)}
 // Pilotage
 const TL={todo:'en file',running:'en cours',waiting_approval:'attend votre validation',done:'terminé',failed:'échec',cancelled:'ignorée'};
@@ -286,7 +405,7 @@ function vPilot(pend){
  const st=stats(),set=S.settings,today=pd(S.server_now),tk=S.tasks,w7=Date.now()-7*864e5,nr=nextRun(set);
  const fails=tk.filter(t=>t.status==='failed'&&new Date(t.finished_at||t.created_at)>w7);
  const run=tk.filter(t=>t.status==='running'),q=tk.filter(t=>t.status==='todo');
- const paused=Object.keys(AG).filter(a=>!autoOn(a));
+ const paused=ACTIFS.filter(a=>!autoOn(a));
  const pct=set.daily_budget_usd>0?Math.min(100,S.spent_today/set.daily_budget_usd*100):(S.spent_today>0?100:0);
  const sys=[[online?'ok':'ko','Serveur',online?'connecté':'injoignable'],[set.kill_switch?'ko':'ok','Agents',set.kill_switch?'arrêtés':paused.length?`actifs, ${paused.length} en pause`:'actifs'],[set.auto_missions===false?'wn':'ok','Missions automatiques',set.auto_missions===false?'en pause':nr?`prochaines ${DJ[new Date(nr.key+'T12:00:00Z').getUTCDay()]} ${dm(nr.key+'T12:00:00Z')} à ${String(nr.hh).padStart(2,'0')}h`:'rien de prévu'],[DRV?(DRV.sync?(driveLate()?'ko':'ok'):'wn'):'','Drive',DRVERR&&!DRV?'lecture impossible, nouvel essai automatique':DRV?(DRV.sync?'synchro '+rel(DRV.sync.at):'non connecté'):'état inconnu'],[WERR?'ko':'ok','Espace de travail',WERR?'non synchronisé':'synchronisé']];
  const sysb=`<div class="sysb" role="status">${sys.map(([c,l,v])=>`<span class="sy ${c}"><i></i>${esc(l)} <b>${esc(v)}</b></span>`).join('')}</div>`;
@@ -325,7 +444,7 @@ function bindLinks(root){const r=root||document;
 // Centre des IA
 function agCard(a,st){const [l,c]=agState(a),b=st.by[a],la=lastAct(a),pend=S.approvals.filter(x=>x.agent===a&&x.status==='pending').length;
  return `<button class="ag" data-ag="${a}"><span class="hd"><b>${esc(AG[a])}</b><span class="s badge ${c}">${esc(l)}</span></span><span class="ln">${la?'Dernière activité '+esc(rel(la)):'Aucune activité enregistrée'}</span><span class="mini"><span><b>${b.done}</b> terminées</span><span style="${b.fail?'color:var(--ko)':''}"><b style="${b.fail?'color:var(--ko)':''}">${b.fail}</b> échecs</span><span><b>${b.cost.toFixed(2)} $</b></span></span><span class="ln">${pend?`${pend} à valider · `:''}${autoOn(a)?'Automatique':'Sur demande uniquement'}${webOn(a)?' · internet':''}</span></button>`}
-function vIA(){const st=stats(),ags=Object.keys(AG),on=ags.filter(a=>autoOn(a)).length,cost=ags.reduce((s,a)=>s+st.by[a].cost,0);
+function vIA(){const st=stats(),ags=ACTIFS,on=ags.filter(a=>autoOn(a)).length,cost=ags.reduce((s,a)=>s+st.by[a].cost,0);
  const perf=`<div class="card"><div class="sec">Performance (7 jours)</div><div style="overflow:auto" data-ovf tabindex="0" role="region" aria-label="Tableau défilant"><table><tr><th>Agent</th><th>Terminées</th><th>Attente</th><th>Échecs</th><th>Acceptés</th><th>Coût</th><th>Coût moyen</th></tr>${ags.map(a=>{const b=st.by[a],n=b.done+b.fail+b.wait;return `<tr><td><button class="lb" data-ag="${a}">${esc(AG[a])}</button></td><td>${b.done}</td><td>${b.wait}</td><td>${b.fail}</td><td>${b.dec?Math.round(b.ok/b.dec*100)+' %':'n/a'}</td><td>${b.cost.toFixed(2)} $</td><td>${n?(b.cost/n).toFixed(3)+' $':'n/a'}</td></tr>`}).join('')}</table></div><p class="mut">Le coût de lecture du Drive n'est rattaché à aucun agent : voir Budget et consommation. Jugez un agent sur son taux d'acceptation et son coût, pas sur la longueur de ses consignes.</p></div>`;
  $('#v').innerHTML=`<div class="stat"><div class="st"><b>${S.settings.kill_switch?0:on} / ${ags.length}</b><span>agents en automatique</span><small>${S.settings.kill_switch?"arrêt d'urgence actif":ags.length-on+' sur demande uniquement'}</small></div><div class="st"><b>${st.running}</b><span>missions en cours</span><small>${S.tasks.filter(t=>t.status==='todo').length} en file</small></div><div class="st ${st.waiting>=10?'al':''}"><b>${st.waiting}</b><span>propositions à valider</span><small>au-delà de 10, les missions se suspendent</small></div><div class="st"><b>${cost.toFixed(2)} $</b><span>coût des agents</span><small>7 derniers jours</small></div></div>
  <div class="sec">Agents</div><div class="ags" style="margin-bottom:16px">${ags.map(a=>agCard(a,st)).join('')}</div>`+perf;
@@ -369,7 +488,8 @@ function vBudget(){const set=S.settings,pct=set.daily_budget_usd>0?Math.min(100,
  <div class="card"><div class="sec">Plafond journalier</div><label for="bud">Dollars par jour (estimation, appliqué par le serveur avant chaque étape d'agent)</label><input type="number" id="bud" step="0.5" min="0" value="${esc(set.daily_budget_usd)}" style="max-width:220px;display:block" ${S.me.role==='owner'?'':'disabled aria-describedby="budo"'}>${S.me.role==='owner'?'<div class="row"><button class="btn ok" id="sb">Enregistrer</button></div>':'<p class="mut" id="budo">Seul le propriétaire peut modifier le plafond.</p>'}
  <p class="mut">Estimations calculées à partir des jetons consommés et du tarif réglé côté serveur, recherches web comprises. Le serveur compte « aujourd'hui » en heure UTC : entre minuit et 2 h (heure de Paris, été), la dépense est encore rattachée à la veille. Le graphique par jour, lui, est en heure de Paris.</p></div>`;
  if($('#sb'))$('#sb').onclick=e=>act(e.target,async()=>{const v=+$('#bud').value;if(!Number.isFinite(v)||v<0){toast('Montant invalide');return}await api('settings',{daily_budget_usd:v});toast('Plafond enregistré');await load()})}
-function vEtat(){const set=S.settings,paused=Object.keys(AG).filter(a=>!autoOn(a)),la=S.tasks.map(t=>t.started_at).filter(Boolean).sort().pop(),nr=nextRun(set);
+function bindReprise(){const b=$('#reprise');if(b)b.onclick=()=>act(b,async()=>{if(!confirm("Relancer les agents ? Chaque mission consommera du crédit API."))return;await api('settings',{kill_switch:false});toast('Agents relancés');await load()})}
+function vEtat(){const set=S.settings,paused=ACTIFS.filter(a=>!autoOn(a)),la=S.tasks.map(t=>t.started_at).filter(Boolean).sort().pop(),nr=nextRun(set);
  const R=[[online?'ok':'ko','Serveur DINA (Supabase)',online?`Connecté, dernière synchro ${ph(new Date(lastOk))}`:`Injoignable, dernière synchro ${ph(new Date(lastOk))}`],
   [WERR?'ko':'ok','Espace de travail (prospects, tâches, notes)',WERR||'Synchronisé'],
   [DRV?(DRV.sync?(driveLate()?'ko':'ok'):'wn'):'','Drive DINA',DRV?(DRV.sync?`${DRV.docs.length} documents, dernière synchro ${dm(DRV.sync.at)} ${ph(DRV.sync.at)}${driveLate()?' : en retard, vérifiez le script Google':''}`:'Non connecté'):'État inconnu (non chargé)'],
@@ -379,8 +499,8 @@ function vEtat(){const set=S.settings,paused=Object.keys(AG).filter(a=>!autoOn(a
   [la?'ok':'','Dernière exécution d\'un agent',la?`${dm(la)} ${ph(la)} (${rel(la)})`:'Aucune donnée'],
   ['','Planificateur du serveur','Non visible depuis cette page : la dernière exécution ci-dessus en donne un indice.']];
  $('#v').innerHTML=`<div class="card">${R.map(([c,t,d])=>`<div class="li"><span class="dot ${c==='wn'?'wt':c}"></span><div class="tx"><b>${esc(t)}</b><span class="mut">${esc(d)}</span></div></div>`).join('')}</div>
- <div class="card"><div class="sec">Réglages liés</div><div class="row" style="margin:0"><button class="btn" data-go="plan">Planning et automatisations</button><button class="btn" data-go="budget">Budget</button><button class="btn" data-go="drive">Drive DINA</button>${S.me.role==='owner'?'<button class="btn" data-go="acces">Accès</button>':''}</div><p class="mut">L'arrêt d'urgence est en haut de chaque page.</p></div>`;
- bindLinks()}
+ <div class="card"><div class="sec">Réglages liés</div><div class="row" style="margin:0"><button class="btn" data-go="plan">Planning et automatisations</button><button class="btn" data-go="budget">Budget</button><button class="btn" data-go="drive">Drive DINA</button>${S.me.role==='owner'?'<button class="btn" data-go="acces">Accès</button>':''}</div><div class="row">${set.kill_switch?'<button class="btn" id="reprise">Reprendre les agents (consomme l\'API)</button>':''}</div><p class="mut">Agents à l\'arrêt : aucun coût. Le bouton « Tout arrêter » apparaît en haut quand ils tournent.</p></div>`;
+ bindLinks();bindReprise()}
 // Dossiers mois / jour
 const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const mlab=m=>`${MOIS[+m.slice(5,7)-1]} ${m.slice(0,4)}`;
@@ -444,7 +564,7 @@ function vHub(part){
  const auto=`<div class="card"><b><span class="live"></span>Mises à jour automatiques des agents</b><p class="mut">${info} Relecture des agents : ${set.review_enabled===false?'en pause':DL[set.review_day??0].toLowerCase()+' à '+String(set.review_hour??18).padStart(2,'0')+'h'}. Heure de Paris, déclenchée par le serveur. Le serveur vérifie la file de travail toutes les 5 minutes, les agents n'ont pas besoin que cette page soit ouverte.</p>
  <div class="row"><label><input type="checkbox" id="am" ${set.auto_missions!==false?'checked':''}> Missions automatiques actives</label><label>Heure ${hrs('mh',set.mission_hour??8)}</label></div>
  <div class="row"><label><input type="checkbox" id="re" ${set.review_enabled!==false?'checked':''}> Relecture hebdomadaire active</label><label>Jour <select id="rd">${DL.map((l,i)=>`<option value="${i}" ${i===(set.review_day??0)?'selected':''}>${l}</option>`).join('')}</select></label><label>Heure ${hrs('rh',set.review_hour??18)}</label></div>
- <details style="margin-top:10px"><summary>Jours de mission par agent</summary><div class="sg" style="margin-top:8px"><span></span>${[1,2,3,4,5,6,0].map(d=>`<b style="text-align:center">${DJ[d]}</b>`).join('')}${Object.keys(AG).map(a=>`<span>${esc(AG[a].split(' ')[0])}${autoOn(a)?'':' (pause)'}</span>${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" data-a="${a}" data-d="${d}" aria-label="${esc(AG[a])} ${DL[d]}" ${(sch[a]||[]).includes(d)?'checked':''}></label>`).join('')}`).join('')}</div></details>
+ <details style="margin-top:10px"><summary>Jours de mission par agent</summary><div class="sg" style="margin-top:8px"><span></span>${[1,2,3,4,5,6,0].map(d=>`<b style="text-align:center">${DJ[d]}</b>`).join('')}${ACTIFS.map(a=>`<span>${esc(AG[a].split(' ')[0])}${autoOn(a)?'':' (pause)'}</span>${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" data-a="${a}" data-d="${d}" aria-label="${esc(AG[a])} ${DL[d]}" ${(sch[a]||[]).includes(d)?'checked':''}></label>`).join('')}`).join('')}</div></details>
  <div class="row"><button class="btn ok" id="svauto">Enregistrer</button><button class="btn" id="ms2">Lancer les missions du jour maintenant</button></div></div>`;
  const head=['lun','mar','mer','jeu','ven','sam','dim'].map(x=>`<div class="h">${x}</div>`).join('');
  const chip=(c,t,l)=>`<button class="chip ${c}" data-open="${esc(t.id)}" title="${esc(l+' : '+t.title)}">${esc(AG[t.agent]?.split(' ')[0]||t.agent)} · ${esc(l)}</button>`;
@@ -548,13 +668,14 @@ function vValider(pend){const v=$('#v');if(!pend.length){v.innerHTML='<div class
   const id=+c.dataset.id,body={id,decision:d,edited_content:c.querySelector('.ed')?.value,comment:cm},ap=pend.find(x=>+x.id===id);
   PDEC[id]={d,t:setTimeout(async()=>{try{await api('decide',body);toast(d==='approve'?'Validé':d==='reject'?'Refusé':"Refusé, l'agent refait");if(d==='approve')await afterApprove(ap,body.edited_content??ap?.content)}catch(e){toast('Décision non enregistrée : '+e.message)}delete PDEC[id];await load()},8000)};render()})));
  v.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{const id=+b.closest('.card').dataset.id;if(PDEC[id]){clearTimeout(PDEC[id].t);delete PDEC[id]}toast('Annulé : la proposition reste à valider');render()})}
-function vDemander(){const ags=Object.keys(AG).filter(a=>a!=='orchestrateur');
+function vDemander(){const ags=ACTIFS.filter(a=>a!=='orchestrateur');
  $('#v').innerHTML=`<div class="card"><h3>Nouvelle demande</h3><p class="mut">Décrivez l'objectif, le livrable attendu et les contraintes. Le chef d'orchestre répartit entre les agents, rien ne sort sans votre validation.</p>
  <label for="q">Objectif et livrables attendus</label><textarea id="q" rows="5" placeholder="Ex. Prépare 3 posts pour présenter le mug Haïti, ton chaleureux, avec photos réelles"></textarea>
  <div class="row"><label>Agent <select id="qa"><option value="orchestrateur">Automatique (chef d'orchestre)</option>${ags.map(a=>`<option value="${a}">${esc(AG[a])}</option>`).join('')}</select></label>
  <label>Priorité <select id="qp"><option value="1">1, urgent</option><option value="3" selected>3, normale</option><option value="6">6, quand possible</option><option value="9">9, faible</option></select></label>
  <label>Échéance <input type="date" id="qd"></label></div>
- <div class="row"><button class="btn ok" id="send">Envoyer</button></div></div>`;
+ <div class="row"><button class="btn main" id="cpc">Copier pour Claude (sans coût API)</button><button class="btn" id="send">Envoyer aux agents automatiques</button></div>${S.settings.kill_switch?'<p class="mut">Les agents automatiques sont à l\'arrêt : utilisez « Copier pour Claude », puis collez dans Claude.</p>':''}</div>`;
+ $('#cpc').onclick=()=>{const t=$('#q').value.trim();if(!t){toast('Décrivez la demande');return}navigator.clipboard?.writeText(promptClaude($('#qa').value,t)).then(()=>toast('Copié. Collez-le dans Claude.')).catch(()=>toast('Copie impossible sur cet appareil'))};
  $('#send').onclick=e=>act(e.target,async()=>{const t=$('#q').value.trim();if(!t){toast('Décrivez la demande');return}await api('enqueue',{title:t.slice(0,120),brief:t,agent:$('#qa').value,priority:+$('#qp').value,deadline:$('#qd').value||null});toast('Demande envoyée');tab='travail';setTimeout(load,1500)})}
 function vTravail(){const t=S.tasks.filter(x=>['todo','running','waiting_approval','failed'].includes(x.status));const L={todo:'En file',running:'En cours',waiting_approval:'Attend votre validation',failed:'Échec'};
  const card=x=>`<div class="card"><span class="tag">${esc(AG[x.agent]||x.agent)}</span><span class="tag">${esc(L[x.status])}</span> ${esc(x.title)}<div class="mut">demandé par ${esc(AG[x.created_by]||x.created_by)}${x.created_at?' · '+esc(ph(x.created_at)):''}</div>${x.status==='failed'?`<div class="mut">Cause : ${esc(x.result)}</div><div class="row"><button class="btn" data-retry="${esc(x.id)}">Relancer</button></div>`:''}</div>`;
