@@ -206,17 +206,32 @@ async function api(r,body){
  catch(e){if(e.name==='AbortError')throw new Error('Délai dépassé, réessayez');if(e instanceof TypeError)throw new Error('Connexion impossible au serveur');throw e}finally{clearTimeout(to)}}
 async function act(btn,fn){if(busy)return;busy=true;if(btn)btn.disabled=true;try{await fn()}catch(e){toast(e.message)}finally{busy=false;if(btn)btn.disabled=false}}
 const editing=()=>document.activeElement&&document.activeElement.matches('textarea,input,select')||$('#dlg').open||$('#ed').open;
-function login(msg){
- document.body.classList.add('out');$('#stop').hidden=true;$('#side').innerHTML='';
- $('#app').innerHTML=`<div class="card" style="max-width:520px;margin:0 auto"><h2>DINA Atlas</h2>${msg?`<p role="alert" style="color:var(--ko)">${esc(msg)}</p>`:''}<p class="mut">Votre clé personnelle vous est remise par le propriétaire. Elle n'est envoyée qu'au serveur DINA, dont l'adresse est fixée dans le Hub et ne peut pas être modifiée.</p>
- <p class="mut" style="font-size:12px">Serveur : ${esc(new URL(DEFAULT_URL).host)}</p>
- <label for="k">Clé d'accès</label><input type="password" id="k" autocomplete="current-password"><br><br>
- <label><input type="checkbox" id="rm"> Rester connecté sur cet appareil</label>
- <div class="row"><button class="btn ok" id="go">Se connecter</button></div></div>`;
- const go=()=>act($('#go'),async()=>{URLB=DEFAULT_URL;KEY=$('#k').value.trim();const keep=$('#rm').checked;
-  try{localStorage.removeItem('dina_key');sessionStorage.removeItem('dina_key')}catch(e){}
-  const st=keep?localStorage:sessionStorage;st.setItem('dina_key',KEY);busy=false;await load(true)});
- $('#go').onclick=go;$('#k').onkeydown=e=>{if(e.key==='Enter')go()}}
+const AUTH=DEFAULT_URL.split('/functions/')[0]+'/auth/v1',PUB='sb_publishable_FMed2fUPXZD9F0OEZEcxcQ_Y2RAIcpI';
+async function authReq(path,body,token,method){const r=await fetch(AUTH+path,{method:method||'POST',headers:{apikey:PUB,'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(r.status===400||r.status===401?'Adresse ou mot de passe incorrect':j.msg||j.error_description||'Connexion impossible ('+r.status+')');e.status=r.status;throw e}return j}
+async function useKey(key,keep){KEY=key;try{localStorage.removeItem('dina_key');sessionStorage.removeItem('dina_key')}catch(e){}(keep?localStorage:sessionStorage).setItem('dina_key',KEY);busy=false;await load(true)}
+function login(msg,mode,ctx){
+ document.body.classList.add('out');$('#stop').hidden=true;$('#side').innerHTML='';URLB=DEFAULT_URL;
+ const box=(inner)=>`<div class="card" style="max-width:420px;margin:6vh auto 0"><h2>DINA Atlas</h2>${msg?`<p role="alert" style="color:var(--ko)">${esc(msg)}</p>`:''}${inner}</div>`;
+ const keep=`<p><label><input type="checkbox" id="rm" checked> Rester connecté sur cet appareil</label></p>`;
+ if(mode==='lien'){
+  $('#app').innerHTML=box(`<p class="mut">Première connexion de ${esc(ctx.email)} : collez une seule fois votre clé d'accès. Ensuite, l'adresse et le mot de passe suffiront.</p><form id="lf"><label for="k">Clé d'accès</label><input type="password" id="k" autocomplete="off" required>${keep}<div class="row"><button class="btn main" id="go">Relier et entrer</button><button type="button" class="btn" id="back">Retour</button></div></form>`);
+  $('#back').onclick=()=>login();
+  $('#lf').onsubmit=e=>{e.preventDefault();act($('#go'),async()=>{const key=$('#k').value.trim();
+   const t=await fetch(DEFAULT_URL+'/state',{headers:{'x-agents-key':key}});if(!t.ok)throw new Error(t.status===401?'Clé refusée':'Serveur indisponible ('+t.status+')');
+   await authReq('/user',{data:{dina_key:key}},ctx.token,'PUT');await useKey(key,$('#rm').checked)})};
+  return}
+ if(mode==='cle'){
+  $('#app').innerHTML=box(`<form id="lf"><label for="k">Clé d'accès</label><input type="password" id="k" autocomplete="off" required>${keep}<div class="row"><button class="btn main" id="go">Se connecter</button><button type="button" class="btn" id="back">Adresse et mot de passe</button></div></form>`);
+  $('#back').onclick=()=>login();
+  $('#lf').onsubmit=e=>{e.preventDefault();act($('#go'),()=>useKey($('#k').value.trim(),$('#rm').checked))};
+  return}
+ $('#app').innerHTML=box(`<form id="lf"><label for="em">Adresse</label><input type="text" inputmode="email" id="em" name="username" autocomplete="username" autocapitalize="none" placeholder="prenom@dina.fr" required><p></p><label for="pw">Mot de passe</label><input type="password" id="pw" name="password" autocomplete="current-password" required>${keep}<div class="row"><button class="btn main" id="go">Se connecter</button></div></form><p style="margin:14px 0 0"><button type="button" class="lk" id="bk" style="margin:0">Se connecter avec une clé</button></p>`);
+ $('#bk').onclick=()=>login('', 'cle');
+ $('#lf').onsubmit=e=>{e.preventDefault();act($('#go'),async()=>{const email=$('#em').value.trim().toLowerCase(),keepIt=$('#rm').checked;
+  const r=await authReq('/token?grant_type=password',{email,password:$('#pw').value});
+  const key=r.user&&r.user.user_metadata&&r.user.user_metadata.dina_key;
+  if(key){const t=await fetch(DEFAULT_URL+'/state',{headers:{'x-agents-key':key}});if(t.status!==401){await useKey(key,keepIt);return}login('Votre clé a changé. Collez la nouvelle.','lien',{email,token:r.access_token});return}
+  login('','lien',{email,token:r.access_token})})}}
 function logout(){try{localStorage.removeItem('dina_key');sessionStorage.removeItem('dina_key')}catch(e){}KEY='';S=null;login()}
 async function load(first){
  if(loading)return;loading=true;
